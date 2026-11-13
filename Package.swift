@@ -39,7 +39,7 @@ let package = Package(
                 .product(name: "WebGPU", package: "swift-webgpu"),
                 .product(name: "RealModule", package: "swift-numerics"),
             ],
-            exclude: ["VectorTests.swift.gyb", "PointTests.swift.gyb", "SizeTests.swift.gyb", "MatrixTests.swift.gyb"]
+            exclude: ["Math/VectorTests.swift.gyb", "Math/PointTests.swift.gyb", "Math/SizeTests.swift.gyb", "Math/MatrixTests.swift.gyb"]
         ),
     ]
 )
