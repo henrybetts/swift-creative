@@ -6,8 +6,13 @@ public final class Scene2D {
     /// The color the scene is cleared to before it's drawn.
     public var backgroundColor = Color.black
 
+    /// The node at the top of the scene graph. Add nodes to the scene as its descendants.
+    public let rootNode = Node2D()
+
     /// Creates an empty scene.
-    public init() {}
+    public init() {
+        rootNode.owningScene = self
+    }
 
     /// Encodes and submits the commands that draw the scene to `view`.
     func draw(to view: TextureView) {
