@@ -96,7 +96,7 @@ public enum GPUDeviceError: Error, CustomStringConvertible {
 
 extension Instance {
     /// Blocks until `future` completes.
-    fileprivate func wait(for future: Future) {
+    func wait(for future: Future) {
         var info = WGPUFutureWaitInfo(future: WGPUFuture(id: future.id), completed: WGPUBool(0))
         let status = waitAny(futureCount: 1, futures: &info, timeoutNs: .max)
         precondition(status == .success, "Failed to wait for a WebGPU future (\(status))")
