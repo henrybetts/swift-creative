@@ -33,7 +33,7 @@ public final class GPUMesh {
             mesh.textureCoordinates.map { $0.count == mesh.vertexCount } ?? true,
             "Mesh has \(mesh.textureCoordinates?.count ?? 0) texture coordinates but \(mesh.vertexCount) positions")
 
-        let device = Device.default.device
+        let device = GPUDevice.default.device
         positionBuffer = device.createBuffer(mesh.positions, usage: .vertex)
         colorBuffer = mesh.colors.map { device.createBuffer($0, usage: .vertex) }
         textureCoordinateBuffer = mesh.textureCoordinates.map { device.createBuffer($0, usage: .vertex) }

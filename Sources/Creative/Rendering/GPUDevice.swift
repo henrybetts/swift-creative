@@ -3,29 +3,29 @@ import WebGPU
 
 /// A GPU device, which creates and owns rendering resources.
 ///
-/// Most GPU resources automatically use the shared `Device.default`, which is available while `App.run(_:)` or
-/// `Device.withDefault(_:)` is executing.
+/// Most GPU resources automatically use the shared `GPUDevice.default`, which is available while `App.run(_:)` or
+/// `GPUDevice.withDefault(_:)` is executing.
 @MainActor
-public final class Device {
+public final class GPUDevice {
     /// The shared default device.
     ///
-    /// Must be accessed while `App.run(_:)` or `Device.withDefault(_:)` is executing.
-    public static var `default`: Device {
+    /// Must be accessed while `App.run(_:)` or `GPUDevice.withDefault(_:)` is executing.
+    public static var `default`: GPUDevice {
         guard let _default else {
-            preconditionFailure("Device.default can only be used while App.run(_:) or Device.withDefault(_:) is executing")
+            preconditionFailure("GPUDevice.default can only be used while App.run(_:) or GPUDevice.withDefault(_:) is executing")
         }
         return _default
     }
 
     /// The default device, if `withDefault(_:)` is executing.
-    private(set) static var _default: Device?
+    private(set) static var _default: GPUDevice?
 
     let instance: Instance
     let adapter: Adapter
     let device: WebGPU.Device
 
     /// Creates a device using the system's default adapter.
-    private init() throws(DeviceError) {
+    private init() throws(GPUDeviceError) {
         instance = createInstance(descriptor: InstanceDescriptor(requiredFeatures: [.timedWaitAny]))
 
         var adapterResult: Result<Adapter, RequestError<RequestAdapterStatus>>?
@@ -37,8 +37,8 @@ public final class Device {
 
         var deviceResult: Result<WebGPU.Device, RequestError<RequestDeviceStatus>>?
         let descriptor = DeviceDescriptor(
-            deviceLostCallback: Device.deviceLost,
-            uncapturedErrorCallback: Device.uncapturedError)
+            deviceLostCallback: GPUDevice.deviceLost,
+            uncapturedErrorCallback: GPUDevice.uncapturedError)
         instance.wait(for: adapter.requestDevice(descriptor: descriptor, callbackMode: .waitAnyOnly) { deviceResult = $0 })
         switch deviceResult! {
         case .success(let device): self.device = device
@@ -51,12 +51,12 @@ public final class Device {
     /// A device created by this call is destroyed when it returns. Nested calls reuse the existing device. `App.run(_:)`
     /// calls this for you.
     ///
-    /// Throws a `DeviceError` if a device can't be created, or rethrows any error thrown by `body`.
+    /// Throws a `GPUDeviceError` if a device can't be created, or rethrows any error thrown by `body`.
     public static func withDefault<Result>(_ body: () throws -> Result) throws -> Result {
         if _default != nil {
             return try body()
         }
-        let device = try Device()
+        let device = try GPUDevice()
         _default = device
         defer {
             _default = nil
@@ -80,7 +80,7 @@ public final class Device {
 }
 
 /// An error that occurs when creating a GPU device.
-public enum DeviceError: Error, CustomStringConvertible {
+public enum GPUDeviceError: Error, CustomStringConvertible {
     /// No suitable GPU adapter is available.
     case adapterUnavailable(message: String)
     /// The adapter failed to create a device.

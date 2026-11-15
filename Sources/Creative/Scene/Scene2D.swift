@@ -16,7 +16,7 @@ public final class Scene2D {
 
     /// Encodes and submits the commands that draw the scene to `view`.
     func draw(to view: TextureView) {
-        let device = Device.default.device
+        let device = GPUDevice.default.device
         let encoder = device.createCommandEncoder()
         let renderPass = encoder.beginRenderPass(descriptor: RenderPassDescriptor(colorAttachments: [
             RenderPassColorAttachment(

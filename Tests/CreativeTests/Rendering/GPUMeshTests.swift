@@ -10,7 +10,7 @@ import WebGPU
         indices: [0, 1, 2, 0, 2, 3])
 
     @Test func indexedMesh() throws {
-        try Device.withDefault {
+        try GPUDevice.withDefault {
             let mesh = GPUMesh(quad)
             #expect(mesh.positionBuffer.size == 4 * 8)
             #expect(mesh.colorBuffer?.size == 4 * 16)
@@ -24,7 +24,7 @@ import WebGPU
     }
 
     @Test func positionsOnly() throws {
-        try Device.withDefault {
+        try GPUDevice.withDefault {
             let mesh = GPUMesh(Mesh2D(positions: [Point2D(0, 0), Point2D(1, 0), Point2D(1, 1)], topology: .lineStrip))
             #expect(mesh.positionBuffer.size == 3 * 8)
             #expect(mesh.colorBuffer == nil)
@@ -36,7 +36,7 @@ import WebGPU
     }
 
     @Test func emptyMesh() throws {
-        try Device.withDefault {
+        try GPUDevice.withDefault {
             let mesh = GPUMesh(Mesh2D())
             #expect(mesh.positionBuffer.size == 0)
             #expect(mesh.count == 0)
@@ -44,7 +44,7 @@ import WebGPU
     }
 
     @Test func shape() throws {
-        try Device.withDefault {
+        try GPUDevice.withDefault {
             let mesh = GPUMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
             #expect(mesh.positionBuffer.size == 4 * 8)
             #expect(mesh.indexBuffer?.size == 6 * 4)

@@ -4,7 +4,7 @@ public protocol ShaderEncodable: ShaderType {
     ///
     /// Implementations shouldn't call this directly on members. Use `encoder.encode(_:)`, which handles alignment and
     /// padding.
-    func encode(to encoder: inout ShaderBufferEncoder)
+    func encode(to encoder: inout ShaderEncoder)
 }
 
 /// A type whose Swift memory representation can be copied directly into shader memory.
@@ -16,14 +16,14 @@ public protocol BitwiseShaderType: ShaderEncodable, BitwiseCopyable {}
 
 extension BitwiseShaderType {
     /// Encodes the value by copying its bytes.
-    public func encode(to encoder: inout ShaderBufferEncoder) {
+    public func encode(to encoder: inout ShaderEncoder) {
         encoder.encodeBytes(of: self)
     }
 }
 
 extension ShaderEncodable where Self: RawRepresentable, RawValue: ShaderEncodable {
     /// Encodes the underlying raw value.
-    public func encode(to encoder: inout ShaderBufferEncoder) {
+    public func encode(to encoder: inout ShaderEncoder) {
         encoder.encode(rawValue)
     }
 }
@@ -32,7 +32,7 @@ extension ShaderEncodable where Self: RawRepresentable, RawValue: ShaderEncodabl
 ///
 /// Values are aligned and padded automatically. Padding inserted by the encoder is zero, but a bit-copied value keeps
 /// any padding inside its Swift representation, such as the unused fourth lane of each `Matrix3x3` column.
-public struct ShaderBufferEncoder {
+public struct ShaderEncoder {
     /// The encoded bytes.
     public private(set) var bytes: [UInt8] = []
 

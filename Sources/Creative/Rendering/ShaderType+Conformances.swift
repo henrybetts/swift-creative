@@ -28,7 +28,7 @@ extension SIMD2: ShaderType, ShaderEncodable where Scalar: ShaderScalar {
     }
 
     /// Encodes the vector by copying its bytes.
-    public func encode(to encoder: inout ShaderBufferEncoder) {
+    public func encode(to encoder: inout ShaderEncoder) {
         encoder.encodeBytes(of: self)
     }
 }
@@ -41,7 +41,7 @@ extension SIMD3: ShaderType, ShaderEncodable where Scalar: ShaderScalar {
     }
 
     /// Encodes the vector by copying its bytes.
-    public func encode(to encoder: inout ShaderBufferEncoder) {
+    public func encode(to encoder: inout ShaderEncoder) {
         encoder.encodeBytes(of: self)
     }
 }
@@ -54,7 +54,7 @@ extension SIMD4: ShaderType, ShaderEncodable where Scalar: ShaderScalar {
     }
 
     /// Encodes the vector by copying its bytes.
-    public func encode(to encoder: inout ShaderBufferEncoder) {
+    public func encode(to encoder: inout ShaderEncoder) {
         encoder.encodeBytes(of: self)
     }
 }
@@ -88,7 +88,7 @@ extension AffineTransform2D: ShaderEncodable {
     public static var shaderLayout: ShaderLayout { ShaderLayout(columns: 3, of: Vector2D.shaderLayout) }
 
     /// Encodes the linear transform's columns followed by the translation, as Swift doesn't guarantee field order.
-    public func encode(to encoder: inout ShaderBufferEncoder) {
+    public func encode(to encoder: inout ShaderEncoder) {
         encoder.encode(linearTransform)
         encoder.encode(translation)
     }

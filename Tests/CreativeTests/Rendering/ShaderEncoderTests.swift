@@ -1,7 +1,7 @@
 import Testing
 @testable import Creative
 
-@Suite struct ShaderBufferEncoderTests {
+@Suite struct ShaderEncoderTests {
     @Test func encodesScalars() {
         #expect(encode(Float(1)) == bytes(Float(1)))
         #expect(encode(Int32(-2)) == bytes(Int32(-2)))
@@ -25,7 +25,7 @@ import Testing
 
     @Test func matrixBitCopyMatchesColumnEncoding() {
         let matrix = Matrix3x3(Vector3D(1, 2, 3), Vector3D(4, 5, 6), Vector3D(7, 8, 9))
-        var encoder = ShaderBufferEncoder()
+        var encoder = ShaderEncoder()
         encoder.encode(matrix.columns.0)
         encoder.encode(matrix.columns.1)
         encoder.encode(matrix.columns.2)
@@ -45,7 +45,7 @@ import Testing
     }
 
     @Test func alignAndAdvancePadWithZeros() {
-        var encoder = ShaderBufferEncoder()
+        var encoder = ShaderEncoder()
         encoder.encode(UInt32(1))
         encoder.align(to: 8)
         #expect(encoder.bytes.count == 8)
@@ -57,7 +57,7 @@ import Testing
     // MARK: - Helpers
 
     private func encode<T: ShaderEncodable>(_ value: T) -> [UInt8] {
-        var encoder = ShaderBufferEncoder()
+        var encoder = ShaderEncoder()
         encoder.encode(value)
         return encoder.bytes
     }
@@ -78,7 +78,7 @@ private struct Vec3AndFloat: ShaderEncodable {
 
     static var shaderLayout: ShaderLayout { ShaderLayout(size: 16, alignment: 16) }
 
-    func encode(to encoder: inout ShaderBufferEncoder) {
+    func encode(to encoder: inout ShaderEncoder) {
         encoder.encode(vector)
         encoder.encode(scalar)
     }
@@ -91,7 +91,7 @@ private struct FloatAndVec4: ShaderEncodable {
 
     static var shaderLayout: ShaderLayout { ShaderLayout(size: 32, alignment: 16) }
 
-    func encode(to encoder: inout ShaderBufferEncoder) {
+    func encode(to encoder: inout ShaderEncoder) {
         encoder.encode(scalar)
         encoder.encode(vector)
     }
@@ -104,7 +104,7 @@ private struct Vec4AndFloat: ShaderEncodable {
 
     static var shaderLayout: ShaderLayout { ShaderLayout(size: 32, alignment: 16) }
 
-    func encode(to encoder: inout ShaderBufferEncoder) {
+    func encode(to encoder: inout ShaderEncoder) {
         encoder.encode(vector)
         encoder.encode(scalar)
     }
