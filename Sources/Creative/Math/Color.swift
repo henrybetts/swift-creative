@@ -3,7 +3,7 @@ import RealModule
 /// An RGBA color with linear sRGB components and straight (non-premultiplied) alpha.
 ///
 /// Components are not clamped, so values above one can represent HDR colors.
-public struct Color: SIMDRepresentable {
+public struct Color: SIMDRepresentable, BitwiseCopyable {
     /// The red, green, blue and alpha components.
     public var rawValue: SIMD4<Float>
 

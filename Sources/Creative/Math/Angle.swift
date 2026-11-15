@@ -4,7 +4,7 @@ import RealModule
 ///
 /// The angle is stored and encoded in radians.
 /// Angles are not wrapped, so `.degrees(720)` is distinct from `.zero`.
-public struct Angle: RawRepresentable, Hashable, Codable, Sendable {
+public struct Angle: RawRepresentable, Hashable, Codable, Sendable, BitwiseCopyable {
     /// The angle in radians.
     public var rawValue: Float
 

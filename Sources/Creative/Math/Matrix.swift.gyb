@@ -15,7 +15,7 @@ def each_column(format):
     return ', '.join(format.replace('#', str(i)) for i in indices)
 }%
 /// A ${n}x${n} matrix, stored in column-major order.
-public struct ${type}: Sendable {
+public struct ${type}: Sendable, BitwiseCopyable {
     /// The columns of the matrix.
     public var columns: ${columns_type}
 

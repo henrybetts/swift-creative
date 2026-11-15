@@ -1,5 +1,5 @@
 /// A 2D projective transformation.
-public struct ProjectiveTransform2D: RawRepresentable, Hashable, Sendable {
+public struct ProjectiveTransform2D: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
     /// The underlying matrix.
     public var rawValue: Matrix3x3
 

@@ -11,7 +11,7 @@ all_components = ['x', 'y', 'z', 'w']
 %   lower_name = ''.join(components[:-1])
 
 /// A ${n}D vector.
-public struct ${type}: SIMDRepresentable {
+public struct ${type}: SIMDRepresentable, BitwiseCopyable {
     /// The underlying SIMD value.
     public var rawValue: ${simd}
 

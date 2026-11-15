@@ -1,5 +1,5 @@
 /// A 2D affine transformation.
-public struct AffineTransform2D: Hashable, Sendable {
+public struct AffineTransform2D: Hashable, Sendable, BitwiseCopyable {
     /// The linear part of the transform, applied before the translation.
     public var linearTransform: Matrix2x2
 

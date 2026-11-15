@@ -1,7 +1,7 @@
 // Generated from Point.swift.gyb - do not edit directly. Run Scripts/gyb to regenerate.
 
 /// A position in 2D space.
-public struct Point2D: SIMDRepresentable {
+public struct Point2D: SIMDRepresentable, BitwiseCopyable {
     /// The underlying SIMD value.
     public var rawValue: SIMD2<Float>
 
@@ -141,7 +141,7 @@ extension Vector2D {
 }
 
 /// A position in 3D space.
-public struct Point3D: SIMDRepresentable {
+public struct Point3D: SIMDRepresentable, BitwiseCopyable {
     /// The underlying SIMD value.
     public var rawValue: SIMD3<Float>
 

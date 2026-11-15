@@ -1,7 +1,7 @@
 // Generated from Size.swift.gyb - do not edit directly. Run Scripts/gyb to regenerate.
 
 /// An extent in 2D space.
-public struct Size2D: SIMDRepresentable {
+public struct Size2D: SIMDRepresentable, BitwiseCopyable {
     /// The underlying SIMD value.
     public var rawValue: SIMD2<Float>
 
@@ -154,7 +154,7 @@ extension Vector2D {
 }
 
 /// An extent in 3D space.
-public struct Size3D: SIMDRepresentable {
+public struct Size3D: SIMDRepresentable, BitwiseCopyable {
     /// The underlying SIMD value.
     public var rawValue: SIMD3<Float>
 

@@ -12,7 +12,7 @@ simd_components = ['x', 'y', 'z']
 %   components = all_components[:n]
 
 /// An extent in ${n}D space.
-public struct ${type}: SIMDRepresentable {
+public struct ${type}: SIMDRepresentable, BitwiseCopyable {
     /// The underlying SIMD value.
     public var rawValue: ${simd}
 

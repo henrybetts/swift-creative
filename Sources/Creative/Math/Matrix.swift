@@ -1,7 +1,7 @@
 // Generated from Matrix.swift.gyb - do not edit directly. Run Scripts/gyb to regenerate.
 
 /// A 2x2 matrix, stored in column-major order.
-public struct Matrix2x2: Sendable {
+public struct Matrix2x2: Sendable, BitwiseCopyable {
     /// The columns of the matrix.
     public var columns: (Vector2D, Vector2D)
 
@@ -191,7 +191,7 @@ extension Matrix2x2: CustomStringConvertible, CustomDebugStringConvertible {
 }
 
 /// A 3x3 matrix, stored in column-major order.
-public struct Matrix3x3: Sendable {
+public struct Matrix3x3: Sendable, BitwiseCopyable {
     /// The columns of the matrix.
     public var columns: (Vector3D, Vector3D, Vector3D)
 
@@ -389,7 +389,7 @@ extension Matrix3x3: CustomStringConvertible, CustomDebugStringConvertible {
 }
 
 /// A 4x4 matrix, stored in column-major order.
-public struct Matrix4x4: Sendable {
+public struct Matrix4x4: Sendable, BitwiseCopyable {
     /// The columns of the matrix.
     public var columns: (Vector4D, Vector4D, Vector4D, Vector4D)
 
