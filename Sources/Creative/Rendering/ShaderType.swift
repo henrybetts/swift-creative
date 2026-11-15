@@ -9,13 +9,20 @@ public protocol ShaderType {
 
 /// The size and alignment of a type in shader memory, following WGSL's layout rules.
 public struct ShaderLayout: Hashable, Sendable {
-    /// The number of bytes the type occupies, excluding trailing padding.
+    /// The number of bytes the type occupies in shader memory.
+    ///
+    /// This matches WGSL's `SizeOf`, so a struct's size includes any padding after its last member up to its
+    /// alignment.
     public var size: Int
 
-    /// The required byte alignment of the type.
+    /// The required byte alignment of the type in shader memory.
+    ///
+    /// This matches WGSL's `AlignOf`.
     public var alignment: Int
 
     /// The number of bytes between consecutive elements of an array of the type.
+    ///
+    /// This matches WGSL's `StrideOf` for an array of the type, which is `size` rounded up to `alignment`.
     public var stride: Int
 
     /// Creates a layout with the given size and power-of-two alignment.
