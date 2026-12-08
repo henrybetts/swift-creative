@@ -2,25 +2,50 @@ import WebGPU
 
 /// A value shared with shaders through a uniform buffer.
 ///
-/// Changes to `value` are uploaded to the GPU before the uniform is next used for rendering.
+/// The buffer is created on the first write, and changes to `value` are uploaded before the uniform is next used for
+/// rendering. Assigning an equal value doesn't cause an upload.
 @MainActor
-public final class GPUUniform<Value: ShaderEncodable> {
+public final class GPUUniform<Value: ShaderEncodable & Equatable> {
     /// The value to share with shaders.
     public var value: Value {
-        didSet { needsWrite = true }
+        didSet {
+            if value != oldValue {
+                needsWrite = true
+            }
+        }
     }
 
-    /// The uniform buffer holding the encoded value.
-    let buffer: Buffer
+    /// The uniform buffer holding the encoded value, or `nil` before the first write.
+    private(set) var buffer: Buffer?
 
     /// Whether `value` has changed since it was last written to `buffer`.
     private(set) var needsWrite = true
 
-    /// Creates a uniform with an initial value, using the default device.
+    /// Creates a uniform with an initial value.
     ///
-    /// The value is uploaded on the first write.
+    /// The buffer is created and the value uploaded on the first write.
     public init(_ value: Value) {
         self.value = value
+    }
+
+    /// Uploads `value` if it has changed since the last write, creating the buffer first if needed, using the default
+    /// device.
+    ///
+    /// - Returns: The buffer holding the encoded value.
+    @discardableResult
+    func write() -> Buffer {
+        let buffer = self.buffer ?? makeBuffer()
+        guard needsWrite else { return buffer }
+        var encoder = ShaderEncoder()
+        encoder.encode(value)
+        encoder.advance(by: Int(buffer.size) - encoder.bytes.count)
+        encoder.bytes.withUnsafeBytes { GPUDevice.default.device.queue.writeBuffer(buffer, data: $0) }
+        needsWrite = false
+        return buffer
+    }
+
+    /// Creates and stores a buffer large enough for `Value`.
+    private func makeBuffer() -> Buffer {
         // `writeBuffer` requires sizes that are a multiple of 4.
         let size = (Value.shaderLayout.size + 3) & ~3
         guard let buffer = GPUDevice.default.device.createBuffer(descriptor: BufferDescriptor(
@@ -30,15 +55,6 @@ public final class GPUUniform<Value: ShaderEncodable> {
             preconditionFailure("Failed to create a GPU buffer of \(size) bytes")
         }
         self.buffer = buffer
-    }
-
-    /// Uploads `value` to the buffer if it has changed since the last write.
-    func write() {
-        guard needsWrite else { return }
-        var encoder = ShaderEncoder()
-        encoder.encode(value)
-        encoder.advance(by: Int(buffer.size) - encoder.bytes.count)
-        encoder.bytes.withUnsafeBytes { GPUDevice.default.device.queue.writeBuffer(buffer, data: $0) }
-        needsWrite = false
+        return buffer
     }
 }

@@ -32,8 +32,7 @@ extension BindGroupEntry {
     /// Creates an entry binding the buffer of `uniform`, after writing its value if it has changed.
     @MainActor
     public init(binding: UInt32, uniform: GPUUniform<some ShaderEncodable>) {
-        uniform.write()
-        self.init(binding: binding, buffer: uniform.buffer)
+        self.init(binding: binding, buffer: uniform.write())
     }
 }
 

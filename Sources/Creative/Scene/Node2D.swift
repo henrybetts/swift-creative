@@ -17,6 +17,9 @@ open class Node2D: Node {
     /// The scene this node is the root of, if any.
     weak var owningScene: Scene2D?
 
+    /// The resources specific to drawing this node.
+    let bindings = ObjectBindings()
+
     /// Creates a node with no parent or children.
     public init(position: Point2D = .origin, rotation: Angle = .zero, scale: Size2D = Size2D(1, 1)) {
         self.position = position

@@ -36,20 +36,4 @@ import WebGPU
             #expect(!uniform.needsWrite)
         }
     }
-
-    /// Returns the message of the first validation error raised by `body`, or `nil` if there was none.
-    private func validationError(_ body: () -> Void) -> String? {
-        let device = GPUDevice.default
-        device.device.pushErrorScope(filter: .validation)
-        body()
-        var message: String?
-        device.instance.wait(for: device.device.popErrorScope { result in
-            switch result {
-            case .success(.noError): break
-            case .success(let type): message = "\(type)"
-            case .failure(let error): message = error.description
-            }
-        })
-        return message
-    }
 }
