@@ -26,11 +26,12 @@ func validationError(_ body: () -> Void) -> String? {
     return message
 }
 
-/// Draws `scene` to an offscreen `rgba8Unorm` texture of `size` pixels, and returns its pixels row by row from the top.
+/// Draws `scene` with `renderer` to an offscreen `rgba8Unorm` texture of `size` pixels, and returns its pixels row by
+/// row from the top.
 ///
 /// `size.width` must be a multiple of 64, so that rows are aligned for copying.
 @MainActor
-func renderedPixels(of scene: Scene2D, size: Size2D) -> [SIMD4<UInt8>] {
+func renderedPixels(of scene: Scene2D, size: Size2D, using renderer: Renderer2D = Renderer2D()) -> [SIMD4<UInt8>] {
     let device = GPUDevice.default
     let width = UInt32(size.width)
     let height = UInt32(size.height)
@@ -39,7 +40,7 @@ func renderedPixels(of scene: Scene2D, size: Size2D) -> [SIMD4<UInt8>] {
         dimension: .type2d,
         size: Extent3d(width: width, height: height),
         format: .rgba8Unorm))
-    scene.draw(to: texture.createView(), size: size, format: .rgba8Unorm)
+    renderer.render(scene, size: size, to: texture.createView(), format: .rgba8Unorm)
 
     let byteCount = Int(width * height * 4)
     let buffer = device.device.createBuffer(descriptor: BufferDescriptor(

@@ -14,7 +14,7 @@ public protocol Material2D: AnyObject {
 
     /// Prepares and returns the resource for each binding in the descriptor's `bindGroupLayout`.
     ///
-    /// This is called before each draw, so it should be cheap when nothing has changed. The bind group is rebuilt
+    /// This is called once per frame that draws the material, so it should be cheap when nothing has changed. The bind group is rebuilt
     /// whenever a returned resource differs from the previous call.
     func bindGroupEntries2D() -> [BindGroupEntry]
 }

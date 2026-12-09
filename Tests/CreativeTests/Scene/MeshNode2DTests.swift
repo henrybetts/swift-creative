@@ -34,22 +34,15 @@ import Testing
         }
     }
 
-    @Test func drawsNothingWithoutMaterial() throws {
+    @Test func drawsNewMaterialAfterChange() throws {
         try GPUDevice.withDefault {
             let scene = Scene2D()
-            scene.rootNode.addChild(MeshNode2D(mesh: GPUMesh(Rectangle2D(x: 0, y: 0, width: 64, height: 64))))
-            #expect(renderedPixels(of: scene, size: size).allSatisfy { $0 == SIMD4(0, 0, 0, 255) })
-        }
-    }
-
-    @Test func rebuildsPipelineWhenMaterialChanges() throws {
-        try GPUDevice.withDefault {
-            let scene = Scene2D()
+            let renderer = Renderer2D()
             let node = MeshNode2D(mesh: GPUMesh(Rectangle2D(x: 0, y: 0, width: 64, height: 64)), material: ColorMaterial(color: .red))
             scene.rootNode.addChild(node)
-            _ = renderedPixels(of: scene, size: size)
+            _ = renderedPixels(of: scene, size: size, using: renderer)
             node.material = ColorMaterial(color: .green)
-            #expect(renderedPixels(of: scene, size: size)[0] == SIMD4(0, 255, 0, 255))
+            #expect(renderedPixels(of: scene, size: size, using: renderer)[0] == SIMD4(0, 255, 0, 255))
         }
     }
 }

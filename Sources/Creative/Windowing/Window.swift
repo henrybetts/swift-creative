@@ -23,6 +23,9 @@ public final class Window {
     /// The scene drawn to the window each frame.
     public var scene = Scene2D()
 
+    /// Draws `scene`, keeping its GPU resources between frames.
+    private let renderer = Renderer2D()
+
     /// Occurs once per frame, before the window's content is rendered.
     public let onDraw = Event<Void>()
 
@@ -216,7 +219,7 @@ public final class Window {
 
         onDraw.trigger()
 
-        scene.draw(to: surfaceTexture.texture.createView(), size: self.size, format: surfaceFormat)
+        renderer.render(scene, size: self.size, to: surfaceTexture.texture.createView(), format: surfaceFormat)
         _ = surface.present()
     }
 

@@ -1,5 +1,3 @@
-import WebGPU
-
 /// A node in a 2D scene graph, positioned relative to its parent.
 @MainActor
 open class Node2D: Node {
@@ -18,9 +16,6 @@ open class Node2D: Node {
 
     /// The scene this node is the root of, if any.
     weak var owningScene: Scene2D?
-
-    /// The resources specific to drawing this node.
-    let bindings = ObjectBindings()
 
     /// Creates a node with no parent or children.
     public init(position: Point2D = .origin, rotation: Angle = .zero, scale: Size2D = Size2D(1, 1)) {
@@ -52,10 +47,12 @@ open class Node2D: Node {
         return root.owningScene
     }
 
-    /// Encodes the commands that draw this node, but not its children, with `worldFromLocal` as its world transform.
+    /// Returns the item that draws this node, but not its children, with `worldFromLocal` as its world transform.
     ///
-    /// The scene has already set the `ViewBindings` bind group. Does nothing by default.
-    func draw(with renderPass: RenderPassEncoder, format: TextureFormat, worldFromLocal: AffineTransform2D) {}
+    /// Returns `nil` by default.
+    func renderItem(worldFromLocal: AffineTransform2D) -> RenderItem2D? {
+        nil
+    }
 
     public func insertChild(_ child: Node2D, at index: Int) {
         precondition(child.owningScene == nil, "A scene's root node can't be added as a child")
