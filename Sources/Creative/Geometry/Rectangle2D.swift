@@ -64,11 +64,16 @@ extension Rectangle2D: CustomStringConvertible, CustomDebugStringConvertible {
     }
 }
 
+extension Rectangle2D: Polygon2DConvertible {
+    /// A polygon of this rectangle's corners, starting from the minimum corner.
+    public var polygon: Polygon2D {
+        Polygon2D([Point2D(minX, minY), Point2D(maxX, minY), Point2D(maxX, maxY), Point2D(minX, maxY)])
+    }
+}
+
 extension Rectangle2D: Mesh2DConvertible {
     /// A mesh of this rectangle as two triangles, starting from the minimum corner.
     public var mesh: Mesh2D {
-        Mesh2D(
-            positions: [Point2D(minX, minY), Point2D(maxX, minY), Point2D(maxX, maxY), Point2D(minX, maxY)],
-            indices: [0, 1, 2, 0, 2, 3])
+        Mesh2D(positions: polygon.vertices, indices: [0, 1, 2, 0, 2, 3])
     }
 }

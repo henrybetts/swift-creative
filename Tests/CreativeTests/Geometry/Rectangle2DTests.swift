@@ -58,6 +58,12 @@ import Testing
         #expect(rectangle.debugDescription == "Rectangle2D(x: 1.0, y: 2.0, width: 3.0, height: 4.0)")
     }
 
+    @Test func polygon() {
+        let expected = Polygon2D([Point2D(1, 2), Point2D(4, 2), Point2D(4, 6), Point2D(1, 6)])
+        #expect(rectangle.polygon == expected)
+        #expect(flipped.polygon == expected)
+    }
+
     @Test func mesh() {
         let expected = Mesh2D(
             positions: [Point2D(1, 2), Point2D(4, 2), Point2D(4, 6), Point2D(1, 6)],

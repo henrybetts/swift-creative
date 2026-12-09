@@ -34,6 +34,15 @@ import Testing
         #expect(triangle.debugDescription == "Triangle2D(Point2D(x: 0.0, y: 0.0), Point2D(x: 1.0, y: 0.0), Point2D(x: 0.0, y: 1.0))")
     }
 
+    @Test func polygon() {
+        #expect(triangle.polygon == Polygon2D([Point2D(0, 0), Point2D(1, 0), Point2D(0, 1)]))
+    }
+
+    @Test func clockwisePolygon() {
+        let clockwise = Triangle2D(Point2D(0, 0), Point2D(0, 1), Point2D(1, 0))
+        #expect(clockwise.polygon == Polygon2D([Point2D(0, 0), Point2D(1, 0), Point2D(0, 1)]))
+    }
+
     @Test func mesh() {
         #expect(triangle.mesh == Mesh2D(positions: [Point2D(0, 0), Point2D(1, 0), Point2D(0, 1)]))
     }

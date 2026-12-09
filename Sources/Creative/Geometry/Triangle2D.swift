@@ -57,13 +57,20 @@ extension Triangle2D: CustomStringConvertible, CustomDebugStringConvertible {
     }
 }
 
-extension Triangle2D: Mesh2DConvertible {
-    /// A mesh of this triangle, with its vertices reordered if needed to wind counter-clockwise.
-    public var mesh: Mesh2D {
+extension Triangle2D: Polygon2DConvertible {
+    /// A polygon of this triangle, starting from the first vertex and reordered if needed to wind counter-clockwise.
+    public var polygon: Polygon2D {
         let (a, b, c) = vertices
         let ab = b - a
         let ac = c - a
         let isClockwise = ab.x * ac.y - ab.y * ac.x < 0
-        return Mesh2D(positions: isClockwise ? [a, c, b] : [a, b, c])
+        return Polygon2D(isClockwise ? [a, c, b] : [a, b, c])
+    }
+}
+
+extension Triangle2D: Mesh2DConvertible {
+    /// A mesh of this triangle, with its vertices reordered if needed to wind counter-clockwise.
+    public var mesh: Mesh2D {
+        Mesh2D(positions: polygon.vertices)
     }
 }

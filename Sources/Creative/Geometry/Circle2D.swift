@@ -26,6 +26,21 @@ extension Circle2D: CustomStringConvertible, CustomDebugStringConvertible {
     }
 }
 
+extension Circle2D: Polygon2DConvertible {
+    /// A polygon approximating this circle with 64 segments.
+    public var polygon: Polygon2D {
+        polygon(segmentCount: 64)
+    }
+
+    /// A polygon approximating this circle with a regular polygon of `segmentCount` sides, which is expected to be
+    /// at least 3.
+    ///
+    /// The polygon's vertices lie on the circle.
+    public func polygon(segmentCount: Int) -> Polygon2D {
+        RegularPolygon2D(circumcircle: self, sideCount: segmentCount).polygon
+    }
+}
+
 extension Circle2D: Mesh2DConvertible {
     /// A mesh approximating this circle with 64 segments.
     public var mesh: Mesh2D {

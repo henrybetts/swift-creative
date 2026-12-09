@@ -30,6 +30,14 @@ import Testing
             == "RegularPolygon2D(circumcircle: Circle2D(center: Point2D(x: 1.0, y: 2.0), radius: 3.0), sideCount: 6)")
     }
 
+    @Test func generalPolygon() {
+        let square = RegularPolygon2D(circumcircle: Circle2D(center: Point2D(1, 2), radius: 3), sideCount: 4)
+        let vertices = square.polygon.vertices
+        let expected = [Point2D(4, 2), Point2D(1, 5), Point2D(-2, 2), Point2D(1, -1)]
+        #expect(vertices.count == 4)
+        #expect(zip(vertices, expected).allSatisfy { isApproximatelyEqual($0, $1) })
+    }
+
     @Test func mesh() {
         let square = RegularPolygon2D(circumcircle: Circle2D(center: Point2D(1, 2), radius: 3), sideCount: 4)
         let mesh = square.mesh
