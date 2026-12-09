@@ -19,6 +19,26 @@
             "target": "WindowDemo",
             "configuration": "release",
             "preLaunchTask": "swift: Build Release WindowDemo"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-creative}",
+            "name": "Debug ShapesDemo",
+            "target": "ShapesDemo",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug ShapesDemo"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-creative}",
+            "name": "Release ShapesDemo",
+            "target": "ShapesDemo",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release ShapesDemo"
         }
     ]
 }

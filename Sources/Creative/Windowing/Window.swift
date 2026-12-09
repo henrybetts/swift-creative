@@ -216,7 +216,7 @@ public final class Window {
 
         onDraw.trigger()
 
-        scene.draw(to: surfaceTexture.texture.createView(), size: self.size)
+        scene.draw(to: surfaceTexture.texture.createView(), size: self.size, format: surfaceFormat)
         _ = surface.present()
     }
 

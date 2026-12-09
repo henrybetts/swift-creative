@@ -1,3 +1,5 @@
+import WebGPU
+
 /// A node in a 2D scene graph, positioned relative to its parent.
 @MainActor
 open class Node2D: Node {
@@ -49,6 +51,11 @@ open class Node2D: Node {
         }
         return root.owningScene
     }
+
+    /// Encodes the commands that draw this node, but not its children, with `worldFromLocal` as its world transform.
+    ///
+    /// The scene has already set the `ViewBindings` bind group. Does nothing by default.
+    func draw(with renderPass: RenderPassEncoder, format: TextureFormat, worldFromLocal: AffineTransform2D) {}
 
     public func insertChild(_ child: Node2D, at index: Int) {
         precondition(child.owningScene == nil, "A scene's root node can't be added as a child")

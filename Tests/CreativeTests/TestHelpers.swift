@@ -1,3 +1,4 @@
+import Testing
 import WebGPU
 @testable import Creative
 
@@ -23,4 +24,39 @@ func validationError(_ body: () -> Void) -> String? {
         }
     })
     return message
+}
+
+/// Draws `scene` to an offscreen `rgba8Unorm` texture of `size` pixels, and returns its pixels row by row from the top.
+///
+/// `size.width` must be a multiple of 64, so that rows are aligned for copying.
+@MainActor
+func renderedPixels(of scene: Scene2D, size: Size2D) -> [SIMD4<UInt8>] {
+    let device = GPUDevice.default
+    let width = UInt32(size.width)
+    let height = UInt32(size.height)
+    let texture = device.device.createTexture(descriptor: TextureDescriptor(
+        usage: [.renderAttachment, .copySrc],
+        dimension: .type2d,
+        size: Extent3d(width: width, height: height),
+        format: .rgba8Unorm))
+    scene.draw(to: texture.createView(), size: size, format: .rgba8Unorm)
+
+    let byteCount = Int(width * height * 4)
+    let buffer = device.device.createBuffer(descriptor: BufferDescriptor(
+        usage: [.copyDst, .mapRead],
+        size: UInt64(byteCount)))!
+    let encoder = device.device.createCommandEncoder()
+    encoder.copyTextureToBuffer(
+        source: TexelCopyTextureInfo(texture: texture),
+        destination: TexelCopyBufferInfo(layout: TexelCopyBufferLayout(bytesPerRow: width * 4), buffer: buffer),
+        copySize: Extent3d(width: width, height: height))
+    device.device.queue.submit(commands: [encoder.finish()])
+
+    device.instance.wait(for: buffer.mapAsync(mode: .read, callbackMode: .waitAnyOnly) { result in
+        if case .failure(let error) = result {
+            Issue.record("Failed to map the readback buffer: \(error)")
+        }
+    })
+    let bytes = UnsafeRawBufferPointer(start: buffer.getConstMappedRange(offset: 0, size: byteCount), count: byteCount)
+    return Array(bytes.bindMemory(to: SIMD4<UInt8>.self))
 }

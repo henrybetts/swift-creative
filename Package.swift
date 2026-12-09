@@ -32,6 +32,10 @@ let package = Package(
             name: "WindowDemo",
             dependencies: ["Creative"],
             path: "Examples/WindowDemo"),
+        .executableTarget(
+            name: "ShapesDemo",
+            dependencies: ["Creative"],
+            path: "Examples/ShapesDemo"),
         .testTarget(
             name: "CreativeTests",
             dependencies: [
