@@ -143,12 +143,12 @@ extension RenderPipelineDescriptor2D {
     ///
     /// `materialLayout` is the layout of group 1, which is `bindGroupLayout` or an empty layout if that's `nil`.
     @MainActor
-    func makeRenderPipeline(for mesh: GPUMesh, format: TextureFormat, materialLayout: BindGroupLayout) -> RenderPipeline {
+    func makeRenderPipeline(for mesh: RenderMesh, format: TextureFormat, materialLayout: BindGroupLayout) -> RenderPipeline {
         for attribute in vertexAttributes {
             precondition(mesh.buffer(for: attribute) != nil, "The material uses vertex \(attribute)s, but the mesh has none")
         }
 
-        let device = GPUDevice.default.device
+        let device = GraphicsDevice.default.device
         let layout = device.createPipelineLayout(descriptor: PipelineLayoutDescriptor(bindGroupLayouts: [
             ViewBindings.makeBindGroupLayout(),
             materialLayout,
@@ -174,7 +174,7 @@ extension RenderPipelineDescriptor2D {
     }
 }
 
-extension GPUMesh {
+extension RenderMesh {
     /// The vertex buffer holding `attribute`, or `nil` if the mesh doesn't have it.
     func buffer(for attribute: VertexAttribute2D) -> Buffer? {
         switch attribute {

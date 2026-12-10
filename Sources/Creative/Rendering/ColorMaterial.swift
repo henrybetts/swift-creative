@@ -10,22 +10,22 @@ public final class ColorMaterial: Material2D {
     }
 
     /// The uniform holding `color`.
-    private let uniform: GPUUniform<Color>
+    private let uniform: Uniform<Color>
 
     /// The shader module for drawing 2D meshes, created on first use.
-    private lazy var shaderModule2D = GPUDevice.default.device.createShaderModule(descriptor: ShaderModuleDescriptor(
+    private lazy var shaderModule2D = GraphicsDevice.default.device.createShaderModule(descriptor: ShaderModuleDescriptor(
         nextInChain: ShaderSourceWgsl(code: Self.shaderSource2D)))
 
     /// The layout of the material's bindings, created on first use.
-    private lazy var bindGroupLayout = GPUDevice.default.device.createBindGroupLayout(descriptor: BindGroupLayoutDescriptor(
+    private lazy var bindGroupLayout = GraphicsDevice.default.device.createBindGroupLayout(descriptor: BindGroupLayoutDescriptor(
         entries: [BindGroupLayoutEntry(binding: 0, visibility: .fragment, buffer: BufferBindingLayout(type: .uniform))]))
 
     /// Creates a material with the given fill color.
     public init(color: Color = .white) {
-        uniform = GPUUniform(color)
+        uniform = Uniform(color)
     }
 
-    public func pipelineDescriptor2D(for mesh: GPUMesh) -> RenderPipelineDescriptor2D {
+    public func pipelineDescriptor2D(for mesh: RenderMesh) -> RenderPipelineDescriptor2D {
         RenderPipelineDescriptor2D(shaderModule: shaderModule2D, bindGroupLayout: bindGroupLayout)
     }
 

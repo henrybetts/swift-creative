@@ -5,7 +5,7 @@ import WebGPU
 /// The buffer is created on the first write, and changes to `value` are uploaded before the uniform is next used for
 /// rendering. Assigning an equal value doesn't cause an upload.
 @MainActor
-public final class GPUUniform<Value: ShaderEncodable & Equatable> {
+public final class Uniform<Value: ShaderEncodable & Equatable> {
     /// The value to share with shaders.
     public var value: Value {
         didSet {
@@ -39,7 +39,7 @@ public final class GPUUniform<Value: ShaderEncodable & Equatable> {
         var encoder = ShaderEncoder()
         encoder.encode(value)
         encoder.advance(by: Int(buffer.size) - encoder.bytes.count)
-        encoder.bytes.withUnsafeBytes { GPUDevice.default.device.queue.writeBuffer(buffer, data: $0) }
+        encoder.bytes.withUnsafeBytes { GraphicsDevice.default.device.queue.writeBuffer(buffer, data: $0) }
         needsWrite = false
         return buffer
     }
@@ -48,7 +48,7 @@ public final class GPUUniform<Value: ShaderEncodable & Equatable> {
     private func makeBuffer() -> Buffer {
         // `writeBuffer` requires sizes that are a multiple of 4.
         let size = (Value.shaderLayout.size + 3) & ~3
-        guard let buffer = GPUDevice.default.device.createBuffer(descriptor: BufferDescriptor(
+        guard let buffer = GraphicsDevice.default.device.createBuffer(descriptor: BufferDescriptor(
             usage: [.uniform, .copyDst],
             size: UInt64(size)))
         else {

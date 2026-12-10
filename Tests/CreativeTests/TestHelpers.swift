@@ -12,7 +12,7 @@ where V.RawValue.Scalar == Float {
 /// Returns the message of the first validation error raised by `body`, or `nil` if there was none.
 @MainActor
 func validationError(_ body: () -> Void) -> String? {
-    let device = GPUDevice.default
+    let device = GraphicsDevice.default
     device.device.pushErrorScope(filter: .validation)
     body()
     var message: String?
@@ -32,7 +32,7 @@ func validationError(_ body: () -> Void) -> String? {
 /// `size.width` must be a multiple of 64, so that rows are aligned for copying.
 @MainActor
 func renderedPixels(of scene: Scene2D, size: Size2D, using renderer: Renderer2D = Renderer2D()) -> [SIMD4<UInt8>] {
-    let device = GPUDevice.default
+    let device = GraphicsDevice.default
     let width = UInt32(size.width)
     let height = UInt32(size.height)
     let texture = device.device.createTexture(descriptor: TextureDescriptor(

@@ -2,7 +2,7 @@ import Testing
 import WebGPU
 @testable import Creative
 
-@MainActor @Suite struct GPUMeshTests {
+@MainActor @Suite struct RenderMeshTests {
     let quad = Mesh2D(
         positions: [Point2D(0, 0), Point2D(1, 0), Point2D(1, 1), Point2D(0, 1)],
         colors: Array(repeating: .white, count: 4),
@@ -10,8 +10,8 @@ import WebGPU
         indices: [0, 1, 2, 0, 2, 3])
 
     @Test func indexedMesh() throws {
-        try GPUDevice.withDefault {
-            let mesh = GPUMesh(quad)
+        try GraphicsDevice.withDefault {
+            let mesh = RenderMesh(quad)
             #expect(mesh.positionBuffer.size == 4 * 8)
             #expect(mesh.colorBuffer?.size == 4 * 16)
             #expect(mesh.textureCoordinateBuffer?.size == 4 * 8)
@@ -24,8 +24,8 @@ import WebGPU
     }
 
     @Test func positionsOnly() throws {
-        try GPUDevice.withDefault {
-            let mesh = GPUMesh(Mesh2D(positions: [Point2D(0, 0), Point2D(1, 0), Point2D(1, 1)], topology: .lineStrip))
+        try GraphicsDevice.withDefault {
+            let mesh = RenderMesh(Mesh2D(positions: [Point2D(0, 0), Point2D(1, 0), Point2D(1, 1)], topology: .lineStrip))
             #expect(mesh.positionBuffer.size == 3 * 8)
             #expect(mesh.colorBuffer == nil)
             #expect(mesh.textureCoordinateBuffer == nil)
@@ -36,16 +36,16 @@ import WebGPU
     }
 
     @Test func emptyMesh() throws {
-        try GPUDevice.withDefault {
-            let mesh = GPUMesh(Mesh2D())
+        try GraphicsDevice.withDefault {
+            let mesh = RenderMesh(Mesh2D())
             #expect(mesh.positionBuffer.size == 0)
             #expect(mesh.count == 0)
         }
     }
 
     @Test func shape() throws {
-        try GPUDevice.withDefault {
-            let mesh = GPUMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
+        try GraphicsDevice.withDefault {
+            let mesh = RenderMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
             #expect(mesh.positionBuffer.size == 4 * 8)
             #expect(mesh.indexBuffer?.size == 6 * 4)
             #expect(mesh.count == 6)

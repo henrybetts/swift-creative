@@ -4,12 +4,12 @@ import WebGPU
 
 @MainActor @Suite struct ObjectBindingsTests {
     @Test func uniformEncodesWorldFromLocal() {
-        let uniform = ObjectBindings.Uniform(worldFromLocal: ProjectiveTransform2D(translation: Vector2D(1, 2)))
+        let uniform = ObjectBindings.Values(worldFromLocal: ProjectiveTransform2D(translation: Vector2D(1, 2)))
         var encoder = ShaderEncoder()
         encoder.encode(uniform)
         var expected = ShaderEncoder()
         expected.encode(uniform.worldFromLocal)
-        #expect(ObjectBindings.Uniform.shaderLayout == ShaderLayout(size: 48, alignment: 16))
+        #expect(ObjectBindings.Values.shaderLayout == ShaderLayout(size: 48, alignment: 16))
         #expect(encoder.bytes == expected.bytes)
     }
 
@@ -22,7 +22,7 @@ import WebGPU
     }
 
     @Test func makeBindGroup() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let error = validationError {
                 _ = ObjectBindings().makeBindGroup(layout: ObjectBindings.makeBindGroupLayout())
             }

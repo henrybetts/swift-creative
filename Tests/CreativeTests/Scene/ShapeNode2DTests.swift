@@ -5,7 +5,7 @@ import Testing
     let size = Size2D(64, 64)
 
     @Test func fillsShape() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
             let node = ShapeNode2D(shape: Rectangle2D(x: 0, y: 0, width: 32, height: 32), fillColor: .red)
             scene.rootNode.addChild(node)
@@ -18,7 +18,7 @@ import Testing
     }
 
     @Test func drawsNewShapeAfterChange() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
             let renderer = Renderer2D()
             let node = ShapeNode2D(shape: Rectangle2D(x: 0, y: 0, width: 32, height: 32), fillColor: .red)
@@ -31,7 +31,7 @@ import Testing
     }
 
     @Test func drawsNewFillColorAfterChange() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
             let renderer = Renderer2D()
             let node = ShapeNode2D(shape: Rectangle2D(x: 0, y: 0, width: 64, height: 64), fillColor: .red)

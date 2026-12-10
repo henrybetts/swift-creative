@@ -54,7 +54,7 @@ final class Renderer2D {
     private lazy var objectLayout = ObjectBindings.makeBindGroupLayout()
 
     /// The group 1 layout for materials without bindings.
-    private lazy var emptyLayout = GPUDevice.default.device.createBindGroupLayout(
+    private lazy var emptyLayout = GraphicsDevice.default.device.createBindGroupLayout(
         descriptor: BindGroupLayoutDescriptor(entries: []))
 
     /// The pipelines used in the current or previous frame.
@@ -70,14 +70,14 @@ final class Renderer2D {
     /// in order.
     func render(
         _ items: [RenderItem2D],
-        view: ViewBindings.Uniform,
+        view: ViewBindings.Values,
         clearColor: Color,
         to target: TextureView,
         format: TextureFormat
     ) {
         frame += 1
 
-        let device = GPUDevice.default.device
+        let device = GraphicsDevice.default.device
         let encoder = device.createCommandEncoder()
         let renderPass = encoder.beginRenderPass(descriptor: RenderPassDescriptor(colorAttachments: [
             RenderPassColorAttachment(
@@ -129,7 +129,7 @@ final class Renderer2D {
     /// Returns the pipeline that draws `mesh` with `descriptor` to a target of `format`, building it if needed.
     private func pipeline(
         for descriptor: RenderPipelineDescriptor2D,
-        mesh: GPUMesh,
+        mesh: RenderMesh,
         format: TextureFormat,
         materialLayout: BindGroupLayout
     ) -> RenderPipeline {

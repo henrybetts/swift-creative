@@ -4,7 +4,7 @@ import WebGPU
 ///
 /// ```swift
 /// struct Tint: BindGroupConvertible {
-///     let color = GPUUniform(Color.red)
+///     let color = Uniform(Color.red)
 ///
 ///     static var bindGroupLayoutEntries: [BindGroupLayoutEntry] {
 ///         [BindGroupLayoutEntry(binding: 0, visibility: .fragment, buffer: BufferBindingLayout(type: .uniform))]
@@ -31,7 +31,7 @@ public protocol BindGroupConvertible {
 extension BindGroupEntry {
     /// Creates an entry binding the buffer of `uniform`, after writing its value if it has changed.
     @MainActor
-    public init(binding: UInt32, uniform: GPUUniform<some ShaderEncodable>) {
+    public init(binding: UInt32, uniform: Uniform<some ShaderEncodable>) {
         self.init(binding: binding, buffer: uniform.write())
     }
 }
@@ -39,7 +39,7 @@ extension BindGroupEntry {
 extension BindGroupConvertible {
     /// Creates a bind group layout from `bindGroupLayoutEntries`, using the default device.
     static func makeBindGroupLayout() -> BindGroupLayout {
-        GPUDevice.default.device.createBindGroupLayout(descriptor: BindGroupLayoutDescriptor(
+        GraphicsDevice.default.device.createBindGroupLayout(descriptor: BindGroupLayoutDescriptor(
             entries: bindGroupLayoutEntries))
     }
 
@@ -47,7 +47,7 @@ extension BindGroupConvertible {
     ///
     /// `layout` must have been created by `makeBindGroupLayout()`, or be equivalent to one that was.
     func makeBindGroup(layout: BindGroupLayout) -> BindGroup {
-        GPUDevice.default.device.createBindGroup(descriptor: BindGroupDescriptor(
+        GraphicsDevice.default.device.createBindGroup(descriptor: BindGroupDescriptor(
             layout: layout,
             entries: prepareBindGroupEntries()))
     }

@@ -5,7 +5,7 @@ import Testing
     let size = Size2D(64, 64)
 
     @Test func drawsMeshWithMaterial() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
             let node = MeshNode2D(
                 mesh: Rectangle2D(x: 0, y: 0, width: 32, height: 32),
@@ -21,9 +21,9 @@ import Testing
     }
 
     @Test func childrenDrawOverParents() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
-            let mesh = GPUMesh(Rectangle2D(x: 0, y: 0, width: 64, height: 64))
+            let mesh = RenderMesh(Rectangle2D(x: 0, y: 0, width: 64, height: 64))
             let parent = MeshNode2D(mesh: mesh, material: ColorMaterial(color: .red))
             parent.addChild(MeshNode2D(mesh: mesh, material: ColorMaterial(color: .blue), scale: Size2D(0.5, 0.5)))
             scene.rootNode.addChild(parent)
@@ -35,10 +35,10 @@ import Testing
     }
 
     @Test func drawsNewMaterialAfterChange() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
             let renderer = Renderer2D()
-            let node = MeshNode2D(mesh: GPUMesh(Rectangle2D(x: 0, y: 0, width: 64, height: 64)), material: ColorMaterial(color: .red))
+            let node = MeshNode2D(mesh: RenderMesh(Rectangle2D(x: 0, y: 0, width: 64, height: 64)), material: ColorMaterial(color: .red))
             scene.rootNode.addChild(node)
             _ = renderedPixels(of: scene, size: size, using: renderer)
             node.material = ColorMaterial(color: .green)

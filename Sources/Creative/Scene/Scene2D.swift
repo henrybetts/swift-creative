@@ -35,8 +35,8 @@ public final class Scene2D {
     /// and y pointing up.
     ///
     /// The view is centred on `size / 2`, as if seen by a camera there, and the projection scales it to clip space.
-    func viewUniform(size: Size2D) -> ViewBindings.Uniform {
-        ViewBindings.Uniform(
+    func viewUniform(size: Size2D) -> ViewBindings.Values {
+        ViewBindings.Values(
             viewFromWorld: ProjectiveTransform2D(translation: Vector2D(-size.width / 2, -size.height / 2)),
             clipFromView: ProjectiveTransform2D(scale: Size2D(2, 2) / size))
     }

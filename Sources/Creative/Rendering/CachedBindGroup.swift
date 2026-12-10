@@ -20,7 +20,7 @@ struct CachedBindGroup {
         if let current, current.entries.elementsEqual(entries, by: ==) {
             return current.bindGroup
         }
-        let bindGroup = GPUDevice.default.device.createBindGroup(descriptor: BindGroupDescriptor(
+        let bindGroup = GraphicsDevice.default.device.createBindGroup(descriptor: BindGroupDescriptor(
             layout: layout,
             entries: entries))
         current = (bindGroup, entries)

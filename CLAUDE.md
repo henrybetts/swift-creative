@@ -5,6 +5,10 @@
 - Base non-trivial math implementations on Eric Lengyel's *Foundations of Game Engine Development* where possible, so readers have a single source of truth to learn more from. Only cite a source when a reader would struggle to find a reference for the same implementation.
 - Write non-square matrix sizes as columns x rows to match WebGPU's column-major notation, e.g. a 2D affine transform is a 3x2 matrix.
 - For simple value types, `description` is user-presentable without the type name (e.g. `90°`), and `debugDescription` is Swift code that constructs the same value (e.g. `Angle(radians: 1.5707963)`).
+- Rendering type names:
+  - Name types by their role, without a blanket `GPU` or `Render` prefix.
+  - Add a qualifying word only when the bare name would be too ambiguous on its own (e.g. `GraphicsDevice`, not `Device`; `RenderMesh` vs the CPU-side `Mesh2D`).
+  - `Shader*` types describe how Swift values map to WGSL layout and bytes (e.g. `ShaderType`, `ShaderEncoder`).
 - Use gyb only to reduce significant duplication, such as math types with varying dimensions.
   - Edit the `.swift.gyb` template, never the generated `.swift` file, then run `Scripts/gyb` from the repo root to regenerate.
   - Add new `.gyb` files to the target's `exclude` list in `Package.swift`.

@@ -4,10 +4,10 @@ import WebGPU
 
 @MainActor @Suite struct RenderPipelineDescriptor2DTests {
     @Test func equalityComparesModulesByIdentity() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let source = ShaderSourceWgsl(code: "@vertex fn vertexMain() -> @builtin(position) vec4f { return vec4f(); }")
-            let module = GPUDevice.default.device.createShaderModule(descriptor: ShaderModuleDescriptor(nextInChain: source))
-            let otherModule = GPUDevice.default.device.createShaderModule(descriptor: ShaderModuleDescriptor(nextInChain: source))
+            let module = GraphicsDevice.default.device.createShaderModule(descriptor: ShaderModuleDescriptor(nextInChain: source))
+            let otherModule = GraphicsDevice.default.device.createShaderModule(descriptor: ShaderModuleDescriptor(nextInChain: source))
             let descriptor = RenderPipelineDescriptor2D(shaderModule: module)
             #expect(RenderPipelineDescriptor2D(shaderModule: module) == descriptor)
             #expect(RenderPipelineDescriptor2D(shaderModule: module).hashValue == descriptor.hashValue)

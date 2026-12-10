@@ -2,9 +2,9 @@ import WebGPU
 
 /// A mesh uploaded to the GPU, ready to be rendered.
 ///
-/// A `GPUMesh` is immutable. To change its geometry, create a new one from the updated mesh.
+/// A `RenderMesh` is immutable. To change its geometry, create a new one from the updated mesh.
 @MainActor
-public final class GPUMesh {
+public final class RenderMesh {
     /// The vertex positions, as `float32x2`.
     let positionBuffer: Buffer
 
@@ -23,7 +23,7 @@ public final class GPUMesh {
     /// How vertices are assembled into primitives.
     let topology: PrimitiveTopology
 
-    /// Creates a GPU mesh from a 2D mesh or shape, using the default device.
+    /// Creates a render mesh from a 2D mesh or shape, using the default device.
     public init(_ shape: some Mesh2DConvertible) {
         let mesh = shape.mesh
         precondition(
@@ -33,7 +33,7 @@ public final class GPUMesh {
             mesh.textureCoordinates.map { $0.count == mesh.vertexCount } ?? true,
             "Mesh has \(mesh.textureCoordinates?.count ?? 0) texture coordinates but \(mesh.vertexCount) positions")
 
-        let device = GPUDevice.default.device
+        let device = GraphicsDevice.default.device
         positionBuffer = device.createBuffer(mesh.positions, usage: .vertex)
         colorBuffer = mesh.colors.map { device.createBuffer($0, usage: .vertex) }
         textureCoordinateBuffer = mesh.textureCoordinates.map { device.createBuffer($0, usage: .vertex) }

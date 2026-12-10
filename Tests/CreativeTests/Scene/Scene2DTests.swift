@@ -11,9 +11,9 @@ import Testing
     }
 
     @Test func renderItemsAreParentFirstWithWorldTransforms() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
-            let mesh = GPUMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
+            let mesh = RenderMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
             let material = ColorMaterial()
             let parent = MeshNode2D(mesh: mesh, material: material, position: Point2D(10, 0))
             let empty = Node2D(position: Point2D(0, 5))

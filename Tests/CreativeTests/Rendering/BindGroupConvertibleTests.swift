@@ -4,8 +4,8 @@ import WebGPU
 
 @MainActor @Suite struct BindGroupConvertibleTests {
     struct Material: BindGroupConvertible {
-        let transform = GPUUniform(AffineTransform2D.identity)
-        let tint = GPUUniform(Color.red)
+        let transform = Uniform(AffineTransform2D.identity)
+        let tint = Uniform(Color.red)
 
         static var bindGroupLayoutEntries: [BindGroupLayoutEntry] {
             [
@@ -20,7 +20,7 @@ import WebGPU
     }
 
     @Test func makeBindGroup() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let error = validationError {
                 let material = Material()
                 _ = material.makeBindGroup(layout: Material.makeBindGroupLayout())
@@ -30,8 +30,8 @@ import WebGPU
     }
 
     @Test func uniformEntryWritesValue() throws {
-        try GPUDevice.withDefault {
-            let uniform = GPUUniform(Vector2D(1, 2))
+        try GraphicsDevice.withDefault {
+            let uniform = Uniform(Vector2D(1, 2))
             _ = BindGroupEntry(binding: 0, uniform: uniform)
             #expect(!uniform.needsWrite)
         }

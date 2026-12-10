@@ -35,7 +35,7 @@ public enum App {
         defer { glfwTerminate() }
 
         do {
-            try GPUDevice.withDefault {
+            try GraphicsDevice.withDefault {
                 setup()
                 destroyClosedWindows()
                 while !windows.isEmpty {

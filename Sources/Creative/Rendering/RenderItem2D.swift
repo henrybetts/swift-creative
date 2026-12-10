@@ -7,7 +7,7 @@ struct RenderItem2D {
     var id: ObjectIdentifier
 
     /// The mesh to draw, in the object's local space.
-    var mesh: GPUMesh
+    var mesh: RenderMesh
 
     /// The material the mesh is drawn with.
     var material: any Material2D

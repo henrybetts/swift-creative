@@ -72,7 +72,7 @@ public final class Window {
         self.handle = handle
         storedTitle = title
 
-        let device = GPUDevice.default
+        let device = GraphicsDevice.default
         let surface = device.instance.createSurface(descriptor: .init(glfwWindow: handle))
         let formats = surface.getCapabilities(adapter: device.adapter).formats
         guard let format = TextureFormat.preferredSurfaceFormat(from: formats) else {
@@ -240,7 +240,7 @@ public final class Window {
     private func configureSurface(size: Size2D) {
         guard let surface else { return }
         surface.configure(config: SurfaceConfiguration(
-            device: GPUDevice.default.device,
+            device: GraphicsDevice.default.device,
             format: surfaceFormat,
             width: UInt32(size.width),
             height: UInt32(size.height),

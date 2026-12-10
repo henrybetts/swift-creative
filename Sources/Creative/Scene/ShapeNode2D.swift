@@ -5,7 +5,7 @@
 open class ShapeNode2D<Shape: Polygon2DConvertible>: Node2D {
     /// The shape to draw, in the node's coordinate space.
     public var shape: Shape {
-        didSet { gpuMesh = nil }
+        didSet { renderMesh = nil }
     }
 
     /// The color the shape is filled with.
@@ -18,7 +18,7 @@ open class ShapeNode2D<Shape: Polygon2DConvertible>: Node2D {
     private let material: ColorMaterial
 
     /// The uploaded mesh of `shape`, or `nil` if it needs rebuilding.
-    private var gpuMesh: GPUMesh?
+    private var renderMesh: RenderMesh?
 
     /// Creates a node that fills `shape` with `fillColor`.
     public init(
@@ -34,8 +34,8 @@ open class ShapeNode2D<Shape: Polygon2DConvertible>: Node2D {
     }
 
     override func renderItem(worldFromLocal: AffineTransform2D) -> RenderItem2D? {
-        let mesh = gpuMesh ?? GPUMesh(shape)
-        gpuMesh = mesh
+        let mesh = renderMesh ?? RenderMesh(shape)
+        renderMesh = mesh
         return RenderItem2D(id: ObjectIdentifier(self), mesh: mesh, material: material, worldFromLocal: worldFromLocal)
     }
 }

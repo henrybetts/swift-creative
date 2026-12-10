@@ -4,10 +4,10 @@ import WebGPU
 
 @MainActor @Suite struct ViewBindingsTests {
     @Test func uniformEncodesViewFromWorldThenClipFromView() {
-        let uniform = ViewBindings.Uniform(viewFromWorld: ProjectiveTransform2D(translation: Vector2D(1, 2)),
+        let uniform = ViewBindings.Values(viewFromWorld: ProjectiveTransform2D(translation: Vector2D(1, 2)),
                                             clipFromView: ProjectiveTransform2D(scale: Size2D(3, 4)))
         let bytes = encode(uniform)
-        #expect(ViewBindings.Uniform.shaderLayout == ShaderLayout(size: 96, alignment: 16))
+        #expect(ViewBindings.Values.shaderLayout == ShaderLayout(size: 96, alignment: 16))
         #expect(bytes.count == 96)
         #expect(Array(bytes[..<48]) == encode(uniform.viewFromWorld))
         #expect(Array(bytes[48...]) == encode(uniform.clipFromView))
@@ -22,7 +22,7 @@ import WebGPU
     }
 
     @Test func makeBindGroup() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let error = validationError {
                 _ = ViewBindings().makeBindGroup(layout: ViewBindings.makeBindGroupLayout())
             }

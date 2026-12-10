@@ -4,7 +4,7 @@ import WebGPU
 
 @MainActor @Suite struct CachedBindGroupTests {
     @Test func rebuildsOnlyWhenResourcesChange() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             var cache = CachedBindGroup(layout: ObjectBindings.makeBindGroupLayout())
             let bindings = ObjectBindings()
             let bindGroup = cache.bindGroup(for: bindings.prepareBindGroupEntries())

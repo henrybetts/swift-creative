@@ -5,7 +5,7 @@ import Testing
     let size = Size2D(64, 64)
 
     @Test func drawsChangedTransformOnLaterFrames() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
             let renderer = Renderer2D()
             let node = MeshNode2D(mesh: Rectangle2D(x: 0, y: 0, width: 32, height: 64), material: ColorMaterial(color: .red))
@@ -20,9 +20,9 @@ import Testing
     }
 
     @Test func drawsSharedMaterialForEachItem() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let scene = Scene2D()
-            let mesh = GPUMesh(Rectangle2D(x: 0, y: 0, width: 16, height: 64))
+            let mesh = RenderMesh(Rectangle2D(x: 0, y: 0, width: 16, height: 64))
             let material = ColorMaterial(color: .blue)
             scene.rootNode.addChild(MeshNode2D(mesh: mesh, material: material))
             scene.rootNode.addChild(MeshNode2D(mesh: mesh, material: material, position: Point2D(48, 0)))

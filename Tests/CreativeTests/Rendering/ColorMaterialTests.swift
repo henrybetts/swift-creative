@@ -4,9 +4,9 @@ import WebGPU
 
 @MainActor @Suite struct ColorMaterialTests {
     @Test func descriptorIsStable() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let material = ColorMaterial(color: .red)
-            let mesh = GPUMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
+            let mesh = RenderMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
             let descriptor = material.pipelineDescriptor2D(for: mesh)
             #expect(material.pipelineDescriptor2D(for: mesh) == descriptor)
             #expect(material.pipelineDescriptor2D(for: mesh).shaderModule === descriptor.shaderModule)
@@ -15,7 +15,7 @@ import WebGPU
     }
 
     @Test func colorIsWrittenToUniform() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let material = ColorMaterial(color: .red)
             let buffer = material.bindGroupEntries2D()[0].buffer
             material.color = .blue
@@ -25,9 +25,9 @@ import WebGPU
     }
 
     @Test func makeRenderPipeline() throws {
-        try GPUDevice.withDefault {
+        try GraphicsDevice.withDefault {
             let material = ColorMaterial()
-            let mesh = GPUMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
+            let mesh = RenderMesh(Rectangle2D(x: 0, y: 0, width: 1, height: 1))
             let descriptor = material.pipelineDescriptor2D(for: mesh)
             let error = validationError {
                 _ = descriptor.makeRenderPipeline(

@@ -15,7 +15,7 @@ import WebGPU
 @MainActor
 struct ViewBindings: BindGroupConvertible {
     /// The values of the `View` uniform.
-    struct Uniform: Hashable, ShaderEncodable {
+    struct Values: Hashable, ShaderEncodable {
         /// The transform from world space to view space.
         var viewFromWorld = ProjectiveTransform2D.identity
 
@@ -38,7 +38,7 @@ struct ViewBindings: BindGroupConvertible {
     static let groupIndex: UInt32 = 0
 
     /// The `View` uniform.
-    let uniform = GPUUniform(Uniform())
+    let uniform = Uniform(Values())
 
     static var bindGroupLayoutEntries: [BindGroupLayoutEntry] {
         [BindGroupLayoutEntry(binding: 0, visibility: [.vertex, .fragment], buffer: BufferBindingLayout(type: .uniform))]

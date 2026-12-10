@@ -10,7 +10,7 @@ public protocol Material2D: AnyObject {
     ///
     /// The pipeline is rebuilt whenever the descriptor changes, so return an equal descriptor, with the same shader
     /// module, when the material's configuration hasn't changed.
-    func pipelineDescriptor2D(for mesh: GPUMesh) -> RenderPipelineDescriptor2D
+    func pipelineDescriptor2D(for mesh: RenderMesh) -> RenderPipelineDescriptor2D
 
     /// Prepares and returns the resource for each binding in the descriptor's `bindGroupLayout`.
     ///
