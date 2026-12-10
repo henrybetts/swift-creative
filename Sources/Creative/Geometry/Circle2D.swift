@@ -39,9 +39,7 @@ extension Circle2D: Polygon2DConvertible {
     public func polygon(segmentCount: Int) -> Polygon2D {
         RegularPolygon2D(circumcircle: self, sideCount: segmentCount).polygon
     }
-}
 
-extension Circle2D: Mesh2DConvertible {
     /// A mesh approximating this circle with 64 segments.
     public var mesh: Mesh2D {
         mesh(segmentCount: 64)

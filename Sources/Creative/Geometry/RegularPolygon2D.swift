@@ -37,9 +37,7 @@ extension RegularPolygon2D: Polygon2DConvertible {
             return circumcircle.center + Vector2D(cos(angle), sin(angle)) * circumcircle.radius
         })
     }
-}
 
-extension RegularPolygon2D: Mesh2DConvertible {
     /// A mesh of this polygon as a fan of triangles from the first vertex.
     public var mesh: Mesh2D {
         let indices = (1..<UInt32(sideCount - 1)).flatMap { i -> [UInt32] in [0, i, i + 1] }

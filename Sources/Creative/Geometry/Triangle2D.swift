@@ -66,9 +66,7 @@ extension Triangle2D: Polygon2DConvertible {
         let isClockwise = ab.x * ac.y - ab.y * ac.x < 0
         return Polygon2D(isClockwise ? [a, c, b] : [a, b, c])
     }
-}
 
-extension Triangle2D: Mesh2DConvertible {
     /// A mesh of this triangle, with its vertices reordered if needed to wind counter-clockwise.
     public var mesh: Mesh2D {
         Mesh2D(positions: polygon.vertices)

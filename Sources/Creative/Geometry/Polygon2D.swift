@@ -33,9 +33,7 @@ extension Polygon2D: Polygon2DConvertible {
     public var polygon: Polygon2D {
         self
     }
-}
 
-extension Polygon2D: Mesh2DConvertible {
     /// A triangulation of this polygon, which is empty if the polygon encloses no area.
     ///
     /// Self-intersecting polygons are filled using the nonzero rule. The mesh vertices may differ from the polygon's,
