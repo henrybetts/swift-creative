@@ -24,4 +24,11 @@ import Testing
     @Test func polygonIsSelf() {
         #expect(polygon.polygon == polygon)
     }
+
+    @Test func mesh() {
+        let mesh = polygon.mesh
+        #expect(mesh.topology == .triangles)
+        #expect(Set(mesh.positions) == Set(polygon.vertices))
+        #expect(mesh.indices?.count == 6)
+    }
 }

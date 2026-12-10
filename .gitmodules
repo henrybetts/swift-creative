@@ -1,0 +1,3 @@
+[submodule "Sources/Clibtess2"]
+	path = Sources/Clibtess2
+	url = https://github.com/memononen/libtess2.git

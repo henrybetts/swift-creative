@@ -21,9 +21,16 @@ let package = Package(
             providers: [
                 .brew(["glfw"])]),
         .target(
+            name: "Clibtess2",
+            path: "Sources/Clibtess2",
+            sources: ["Source"],
+            publicHeadersPath: "Include",
+            cSettings: [.define("NDEBUG")]),
+        .target(
             name: "Creative",
             dependencies: [
                 "CGLFW",
+                "Clibtess2",
                 .product(name: "WebGPU", package: "swift-webgpu"),
                 .product(name: "RealModule", package: "swift-numerics")
             ],

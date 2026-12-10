@@ -8,4 +8,5 @@
 - Use gyb only to reduce significant duplication, such as math types with varying dimensions.
   - Edit the `.swift.gyb` template, never the generated `.swift` file, then run `Scripts/gyb` from the repo root to regenerate.
   - Add new `.gyb` files to the target's `exclude` list in `Package.swift`.
+- libtess2 is a git submodule at `Sources/Clibtess2`; run `git submodule update --init` after cloning.
 - Build with `swift build` and test with `swift test`.
