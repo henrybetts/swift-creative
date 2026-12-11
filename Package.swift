@@ -27,10 +27,14 @@ let package = Package(
             publicHeadersPath: "Include",
             cSettings: [.define("NDEBUG")]),
         .target(
+            name: "Cwuffs",
+            sources: ["wuffs.c"]),
+        .target(
             name: "Creative",
             dependencies: [
                 "CGLFW",
                 "Clibtess2",
+                "Cwuffs",
                 .product(name: "WebGPU", package: "swift-webgpu"),
                 .product(name: "RealModule", package: "swift-numerics")
             ],
@@ -50,7 +54,8 @@ let package = Package(
                 .product(name: "WebGPU", package: "swift-webgpu"),
                 .product(name: "RealModule", package: "swift-numerics"),
             ],
-            exclude: ["Math/VectorTests.swift.gyb", "Math/PointTests.swift.gyb", "Math/SizeTests.swift.gyb", "Math/MatrixTests.swift.gyb"]
+            exclude: ["Math/VectorTests.swift.gyb", "Math/PointTests.swift.gyb", "Math/SizeTests.swift.gyb", "Math/MatrixTests.swift.gyb"],
+            resources: [.copy("Image/Fixtures")]
         ),
     ]
 )

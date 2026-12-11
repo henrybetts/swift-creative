@@ -1,0 +1,46 @@
+#!/bin/bash
+# Regenerates the image decoding test fixtures in Tests/CreativeTests/Image/Fixtures.
+#
+# Requires ImageMagick 7 (`magick`) and Python 3. Run from the repo root.
+#
+# Most fixtures are the same 3x2 pattern, so tests can compare them against one pixel array:
+#
+#   red    green  blue
+#   white  black  grey (half-transparent in formats with alpha)
+
+set -eu
+out=Tests/CreativeTests/Image/Fixtures
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+# Raw pixels, row by row from the top.
+printf '\xff\x00\x00\xff\x00\xff\x00\xff\x00\x00\xff\xff\xff\xff\xff\xff\x00\x00\x00\xff\x80\x80\x80\x80' > "$tmp/rgba"
+printf '\xff\x00\x00\x00\xff\x00\x00\x00\xff\xff\xff\xff\x00\x00\x00\x80\x80\x80' > "$tmp/rgb"
+printf '\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00' > "$tmp/black"
+
+rgba="-size 3x2 -depth 8 rgba:$tmp/rgba"
+rgb="-size 3x2 -depth 8 rgb:$tmp/rgb"
+
+magick $rgba -strip "PNG32:$out/pattern.png"
+magick $rgba -strip -interlace PNG "PNG32:$out/pattern-interlaced.png"
+magick $rgba -strip -define webp:lossless=true "$out/pattern.webp"
+magick $rgb -strip -type TrueColor "BMP3:$out/pattern.bmp"
+# Two frames; decoding should return only the first.
+magick $rgb -size 3x2 -depth 8 "rgb:$tmp/black" -strip -delay 10 -loop 0 "$out/pattern.gif"
+
+# JPEG is lossy, so use two solid 8x8 blocks (red, blue) that survive compression closely.
+magick -size 8x8 xc:red -size 8x8 xc:blue +append \
+    -strip -quality 95 -sampling-factor 4:4:4 "$out/blocks.jpg"
+
+# A PNG whose header claims Wuffs' maximum dimensions, 16777215 x 16777215. Wuffs only reports
+# the dimensions once it reaches the first IDAT chunk, so include a short one.
+python3 - "$out/oversized.png" <<'EOF'
+import struct, sys, zlib
+
+def chunk(kind, data):
+    return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+
+header = struct.pack(">IIBBBBB", 0xFFFFFF, 0xFFFFFF, 8, 6, 0, 0, 0)
+with open(sys.argv[1], "wb") as file:
+    file.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", header) + chunk(b"IDAT", zlib.compress(b"")) + chunk(b"IEND", b""))
+EOF
