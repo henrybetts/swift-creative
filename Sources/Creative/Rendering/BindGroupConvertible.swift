@@ -34,6 +34,12 @@ extension BindGroupEntry {
     public init(binding: UInt32, uniform: Uniform<some ShaderEncodable>) {
         self.init(binding: binding, buffer: uniform.write())
     }
+
+    /// Creates an entry binding `texture` for shaders to read.
+    @MainActor
+    init(binding: UInt32, texture: Texture2D) {
+        self.init(binding: binding, textureView: texture.view)
+    }
 }
 
 extension BindGroupConvertible {

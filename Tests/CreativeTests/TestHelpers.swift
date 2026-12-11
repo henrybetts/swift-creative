@@ -41,7 +41,24 @@ func renderedPixels(of scene: Scene2D, size: Size2D, using renderer: Renderer2D 
         size: Extent3d(width: width, height: height),
         format: .rgba8Unorm))
     renderer.render(scene, size: size, to: texture.createView(), format: .rgba8Unorm)
+    return pixels(of: texture, width: width, height: height).withUnsafeBytes { Array($0.bindMemory(to: SIMD4<UInt8>.self)) }
+}
 
+/// Returns the pixels of `texture`, read back from the GPU.
+///
+/// `texture.width` must be a multiple of 64, so that rows are aligned for copying.
+@MainActor
+func readBack(_ texture: Texture2D) -> Image {
+    let bytes = pixels(of: texture.texture, width: UInt32(texture.width), height: UInt32(texture.height))
+    return Image(width: texture.width, height: texture.height, pixels: bytes)
+}
+
+/// Copies the pixels of a 4-byte-per-pixel `texture` to a buffer and returns them, row by row from the top.
+///
+/// `width` must be a multiple of 64, so that rows are aligned for copying.
+@MainActor
+private func pixels(of texture: Texture, width: UInt32, height: UInt32) -> [UInt8] {
+    let device = GraphicsDevice.default
     let byteCount = Int(width * height * 4)
     let buffer = device.device.createBuffer(descriptor: BufferDescriptor(
         usage: [.copyDst, .mapRead],
@@ -58,6 +75,5 @@ func renderedPixels(of scene: Scene2D, size: Size2D, using renderer: Renderer2D 
             Issue.record("Failed to map the readback buffer: \(error)")
         }
     })
-    let bytes = UnsafeRawBufferPointer(start: buffer.getConstMappedRange(offset: 0, size: byteCount), count: byteCount)
-    return Array(bytes.bindMemory(to: SIMD4<UInt8>.self))
+    return Array(UnsafeRawBufferPointer(start: buffer.getConstMappedRange(offset: 0, size: byteCount), count: byteCount))
 }

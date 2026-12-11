@@ -36,4 +36,11 @@ import WebGPU
             #expect(!uniform.needsWrite)
         }
     }
+
+    @Test func textureEntryUsesView() throws {
+        try GraphicsDevice.withDefault {
+            let texture = Texture2D(Image(width: 1, height: 1, pixels: [255, 0, 0, 255]))
+            #expect(BindGroupEntry(binding: 0, texture: texture).textureView === texture.view)
+        }
+    }
 }
