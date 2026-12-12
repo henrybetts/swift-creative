@@ -9,15 +9,16 @@ Built on top of WebGPU, a core aim is to be cross-platform on desktop, with supp
 - [x] Basic 2D math
 - [x] Color type
 - [x] Windowing system and basic input
-- [ ] 2D scene graph
-- [ ] Basic 2D rendering
-- [ ] 2D geometry
-- [ ] 2D shape node
+- [x] 2D scene graph
+- [x] Basic 2D rendering
+- [x] 2D geometry
+- [x] 2D shape node
 - [ ] 2D camera
 - [ ] Common helpers for random, interpolation, bounding box calculations etc.
-- [ ] Image loading and basic manipulation
-- [ ] Image / texture rendering
-- [ ] Custom shape tesselation
+- [x] Image loading
+- [ ] Basic image manipulation
+- [x] Image / texture rendering
+- [x] Custom shape tesselation
 
 ### Down the road
 - [ ] Vector graphics / bezier
