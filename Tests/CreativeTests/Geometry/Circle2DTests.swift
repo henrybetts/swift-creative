@@ -38,4 +38,8 @@ import Testing
         #expect(circle.mesh == RegularPolygon2D(circumcircle: circle, sideCount: 64).mesh)
         #expect(circle.mesh(segmentCount: 8) == RegularPolygon2D(circumcircle: circle, sideCount: 8).mesh)
     }
+
+    @Test func boundingRectangle() {
+        #expect(circle.boundingRectangle == Rectangle2D(x: -2, y: -1, width: 6, height: 6))
+    }
 }

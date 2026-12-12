@@ -48,6 +48,14 @@ import Testing
         #expect(mesh.topology == .triangles)
     }
 
+    @Test(arguments: 3...12) func boundingRectangleMatchesPolygon(sideCount: Int) {
+        let polygon = RegularPolygon2D(circumcircle: Circle2D(center: Point2D(1, 2), radius: 3), sideCount: sideCount)
+        let bounds = polygon.boundingRectangle
+        let expected = polygon.polygon.boundingRectangle
+        #expect(isApproximatelyEqual(bounds.origin, expected.origin))
+        #expect(isApproximatelyEqual(bounds.size, expected.size))
+    }
+
     @Test func triangleMesh() {
         #expect(RegularPolygon2D(circumcircle: Circle2D(center: .origin, radius: 1), sideCount: 3).mesh.indices == [0, 1, 2])
     }

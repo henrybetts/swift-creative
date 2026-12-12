@@ -71,4 +71,12 @@ extension Triangle2D: Polygon2DConvertible {
     public var mesh: Mesh2D {
         Mesh2D(positions: polygon.vertices)
     }
+
+    /// The smallest rectangle enclosing this triangle.
+    public var boundingRectangle: Rectangle2D {
+        let (a, b, c) = vertices
+        let minimum = pointwiseMin(pointwiseMin(a.rawValue, b.rawValue), c.rawValue)
+        let maximum = pointwiseMax(pointwiseMax(a.rawValue, b.rawValue), c.rawValue)
+        return Rectangle2D(origin: Point2D(rawValue: minimum), size: Size2D(rawValue: maximum - minimum))
+    }
 }

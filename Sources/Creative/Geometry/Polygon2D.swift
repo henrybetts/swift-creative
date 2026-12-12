@@ -14,6 +14,11 @@ public struct Polygon2D: Hashable, Sendable {
     public init(_ vertices: [Point2D]) {
         self.init(vertices: vertices)
     }
+
+    /// The smallest rectangle enclosing every vertex, or an empty rectangle at the origin if there are none.
+    public var boundingRectangle: Rectangle2D {
+        Rectangle2D(enclosing: vertices)
+    }
 }
 
 /// Encoded as an array of vertices, e.g. `[[0, 0], [1, 0], [0, 1]]`.

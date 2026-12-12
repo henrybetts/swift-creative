@@ -45,8 +45,8 @@ open class ShapeNode2D<Shape: Polygon2DConvertible>: Node2D {
     /// The material that fills the shape.
     private let material: ColorMaterial
 
-    /// The uploaded mesh of `shape` and its bounding rectangle, or `nil` if it needs rebuilding.
-    private var renderMesh: (mesh: RenderMesh, boundingRectangle: Rectangle2D)?
+    /// The uploaded mesh of `shape`, or `nil` if it needs rebuilding.
+    private var renderMesh: RenderMesh?
 
     /// Whether the material's texture transform is out of date with the shape, texture or fit.
     private var needsTextureTransformUpdate = true
@@ -68,19 +68,16 @@ open class ShapeNode2D<Shape: Polygon2DConvertible>: Node2D {
     }
 
     override func renderItem(worldFromLocal: AffineTransform2D) -> RenderItem2D? {
-        let renderMesh = self.renderMesh ?? {
-            let mesh = shape.mesh
-            return (RenderMesh(mesh), mesh.boundingRectangle)
-        }()
+        let renderMesh = self.renderMesh ?? RenderMesh(shape.mesh)
         self.renderMesh = renderMesh
         if needsTextureTransformUpdate, let fillTexture {
             let textureSize = Size2D(Float(fillTexture.width), Float(fillTexture.height))
-            let rectangle = fillTextureFit.rectangle(fitting: textureSize, to: renderMesh.boundingRectangle)
+            let rectangle = fillTextureFit.rectangle(fitting: textureSize, to: shape.boundingRectangle)
             material.textureTransform = Self.textureTransform(mapping: rectangle)
             needsTextureTransformUpdate = false
         }
         return RenderItem2D(
-            id: ObjectIdentifier(self), mesh: renderMesh.mesh, material: material, worldFromLocal: worldFromLocal)
+            id: ObjectIdentifier(self), mesh: renderMesh, material: material, worldFromLocal: worldFromLocal)
     }
 
     /// Returns the transform that maps local positions in `rectangle` to texture coordinates, with its top-left corner at

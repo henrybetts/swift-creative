@@ -31,4 +31,9 @@ import Testing
         #expect(Set(mesh.positions) == Set(polygon.vertices))
         #expect(mesh.indices?.count == 6)
     }
+
+    @Test func boundingRectangle() {
+        let triangle = Polygon2D([Point2D(-1, 2), Point2D(3, -4), Point2D(0, 5)])
+        #expect(triangle.boundingRectangle == Rectangle2D(x: -1, y: -4, width: 4, height: 9))
+    }
 }

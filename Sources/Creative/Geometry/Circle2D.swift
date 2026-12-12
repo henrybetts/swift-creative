@@ -52,4 +52,9 @@ extension Circle2D: Polygon2DConvertible {
     public func mesh(segmentCount: Int) -> Mesh2D {
         RegularPolygon2D(circumcircle: self, sideCount: segmentCount).mesh
     }
+
+    /// The smallest rectangle enclosing this circle exactly, rather than its polygon approximation.
+    public var boundingRectangle: Rectangle2D {
+        Rectangle2D(x: center.x - radius, y: center.y - radius, width: 2 * radius, height: 2 * radius)
+    }
 }

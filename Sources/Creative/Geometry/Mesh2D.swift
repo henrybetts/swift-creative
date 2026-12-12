@@ -39,14 +39,7 @@ public struct Mesh2D: Hashable, Codable, Sendable {
 
     /// The smallest rectangle enclosing every position, or an empty rectangle at the origin if there are none.
     public var boundingRectangle: Rectangle2D {
-        guard let first = positions.first?.rawValue else { return Rectangle2D(x: 0, y: 0, width: 0, height: 0) }
-        var minimum = first
-        var maximum = first
-        for position in positions.dropFirst() {
-            minimum = pointwiseMin(minimum, position.rawValue)
-            maximum = pointwiseMax(maximum, position.rawValue)
-        }
-        return Rectangle2D(origin: Point2D(rawValue: minimum), size: Size2D(rawValue: maximum - minimum))
+        Rectangle2D(enclosing: positions)
     }
 }
 

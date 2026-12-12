@@ -10,6 +10,11 @@ import Testing
         #expect(rectangle == Rectangle2D(origin: Point2D(1, 2), size: Size2D(3, 4)))
     }
 
+    @Test func enclosingPoints() {
+        #expect(Rectangle2D(enclosing: [Point2D(4, 2), Point2D(1, 6), Point2D(2, 3)]) == rectangle)
+        #expect(Rectangle2D(enclosing: []) == Rectangle2D(x: 0, y: 0, width: 0, height: 0))
+    }
+
     @Test func properties() {
         var rectangle = rectangle
         rectangle.origin = Point2D(5, 6)
@@ -70,5 +75,10 @@ import Testing
             indices: [0, 1, 2, 0, 2, 3])
         #expect(rectangle.mesh == expected)
         #expect(flipped.mesh == expected)
+    }
+
+    @Test func boundingRectangle() {
+        #expect(rectangle.boundingRectangle == rectangle)
+        #expect(flipped.boundingRectangle == rectangle)
     }
 }

@@ -19,6 +19,22 @@ public struct Rectangle2D: Hashable, Codable, Sendable {
     public init(x: Float, y: Float, width: Float, height: Float) {
         self.init(origin: Point2D(x, y), size: Size2D(width, height))
     }
+
+    /// Creates the smallest rectangle enclosing `points`, or an empty rectangle at the origin if there are none.
+    public init(enclosing points: some Sequence<Point2D>) {
+        var iterator = points.makeIterator()
+        guard let first = iterator.next()?.rawValue else {
+            self.init(x: 0, y: 0, width: 0, height: 0)
+            return
+        }
+        var minimum = first
+        var maximum = first
+        while let point = iterator.next() {
+            minimum = pointwiseMin(minimum, point.rawValue)
+            maximum = pointwiseMax(maximum, point.rawValue)
+        }
+        self.init(origin: Point2D(rawValue: minimum), size: Size2D(rawValue: maximum - minimum))
+    }
 }
 
 extension Rectangle2D {
@@ -73,5 +89,10 @@ extension Rectangle2D: Polygon2DConvertible {
     /// A mesh of this rectangle as two triangles, starting from the minimum corner.
     public var mesh: Mesh2D {
         Mesh2D(positions: polygon.vertices, indices: [0, 1, 2, 0, 2, 3])
+    }
+
+    /// This rectangle, standardized.
+    public var boundingRectangle: Rectangle2D {
+        standardized
     }
 }

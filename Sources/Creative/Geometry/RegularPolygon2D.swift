@@ -32,10 +32,21 @@ extension RegularPolygon2D: Polygon2DConvertible {
     /// A general polygon with the same vertices, starting at angle 0.
     public var polygon: Polygon2D {
         precondition(sideCount >= 3, "A regular polygon needs at least 3 sides, not \(sideCount)")
-        return Polygon2D((0..<sideCount).map { i in
-            let angle = Angle.fullTurn * Float(i) / Float(sideCount)
-            return circumcircle.center + Vector2D(cos(angle), sin(angle)) * circumcircle.radius
-        })
+        return Polygon2D((0..<sideCount).map(vertex))
+    }
+
+    /// The smallest rectangle enclosing this polygon.
+    public var boundingRectangle: Rectangle2D {
+        precondition(sideCount >= 3, "A regular polygon needs at least 3 sides, not \(sideCount)")
+        // The extreme vertex in each axis direction is the one whose angle is nearest that direction.
+        let nearestIndices = (0..<4).map { quarter in (sideCount * quarter + 2) / 4 % sideCount }
+        return Rectangle2D(enclosing: nearestIndices.map(vertex))
+    }
+
+    /// The vertex at `index`, counter-clockwise from angle 0.
+    private func vertex(_ index: Int) -> Point2D {
+        let angle = Angle.fullTurn * Float(index) / Float(sideCount)
+        return circumcircle.center + Vector2D(cos(angle), sin(angle)) * circumcircle.radius
     }
 
     /// A mesh of this polygon as a fan of triangles from the first vertex.

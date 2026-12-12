@@ -43,6 +43,11 @@ import Testing
         #expect(clockwise.polygon == Polygon2D([Point2D(0, 0), Point2D(1, 0), Point2D(0, 1)]))
     }
 
+    @Test func boundingRectangle() {
+        let triangle = Triangle2D(Point2D(-1, 2), Point2D(3, -4), Point2D(0, 5))
+        #expect(triangle.boundingRectangle == Rectangle2D(x: -1, y: -4, width: 4, height: 9))
+    }
+
     @Test func mesh() {
         #expect(triangle.mesh == Mesh2D(positions: [Point2D(0, 0), Point2D(1, 0), Point2D(0, 1)]))
     }
