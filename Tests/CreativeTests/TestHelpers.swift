@@ -26,6 +26,17 @@ func validationError(_ body: () -> Void) -> String? {
     return message
 }
 
+/// Returns a 4×4 texture in quadrants: red and green on top, blue and white below.
+@MainActor
+func quadrantTexture() -> Texture2D {
+    let red: [UInt8] = [255, 0, 0, 255]
+    let green: [UInt8] = [0, 255, 0, 255]
+    let blue: [UInt8] = [0, 0, 255, 255]
+    let white: [UInt8] = [255, 255, 255, 255]
+    let pixels = [red, red, green, green, red, red, green, green, blue, blue, white, white, blue, blue, white, white]
+    return Texture2D(Image(width: 4, height: 4, pixels: Array(pixels.joined())))
+}
+
 /// Draws `scene` with `renderer` to an offscreen `rgba8Unorm` texture of `size` pixels, and returns its pixels row by
 /// row from the top.
 ///

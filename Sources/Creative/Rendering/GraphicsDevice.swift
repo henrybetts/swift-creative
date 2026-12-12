@@ -24,6 +24,18 @@ public final class GraphicsDevice {
     let adapter: Adapter
     let device: WebGPU.Device
 
+    /// The storage for `Texture2D.white`.
+    private(set) lazy var whiteTexture = Texture2D(width: 1, height: 1, pixels: [UInt8](repeating: 255, count: 4))
+
+    /// A sampler with linear filtering that clamps texture coordinates to the edges.
+    private(set) lazy var linearClampSampler = device.createSampler(descriptor: SamplerDescriptor(
+        addressModeU: .clampToEdge,
+        addressModeV: .clampToEdge,
+        addressModeW: .clampToEdge,
+        magFilter: .linear,
+        minFilter: .linear,
+        mipmapFilter: .nearest))
+
     /// Creates a device using the system's default adapter.
     private init() throws(GraphicsDeviceError) {
         instance = createInstance(descriptor: InstanceDescriptor(requiredFeatures: [.timedWaitAny]))

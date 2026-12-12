@@ -22,6 +22,12 @@ import Testing
         #expect(quad.vertexCount == 4)
     }
 
+    @Test func boundingRectangle() {
+        let mesh = Mesh2D(positions: [Point2D(1, -2), Point2D(-3, 4), Point2D(2, 0)])
+        #expect(mesh.boundingRectangle == Rectangle2D(x: -3, y: -2, width: 5, height: 6))
+        #expect(Mesh2D().boundingRectangle == Rectangle2D(x: 0, y: 0, width: 0, height: 0))
+    }
+
     @Test func codable() throws {
         let mesh = Mesh2D(positions: [Point2D(0, 0), Point2D(1, 0)], topology: .lines)
         let encoder = JSONEncoder()

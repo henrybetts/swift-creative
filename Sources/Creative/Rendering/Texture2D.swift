@@ -60,3 +60,12 @@ public final class Texture2D {
         }
     }
 }
+
+extension Texture2D {
+    /// A 1×1 opaque white texture on the default device.
+    ///
+    /// The same texture is returned for as long as the default device exists.
+    static var white: Texture2D {
+        GraphicsDevice.default.whiteTexture
+    }
+}

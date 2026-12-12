@@ -32,4 +32,12 @@ import WebGPU
             #expect(texture.texture.mipLevelCount == 1)
         }
     }
+
+    @Test func white() throws {
+        try GraphicsDevice.withDefault {
+            #expect(Texture2D.white.width == 1)
+            #expect(Texture2D.white.height == 1)
+            #expect(Texture2D.white === Texture2D.white)
+        }
+    }
 }
