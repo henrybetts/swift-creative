@@ -37,7 +37,7 @@ public struct Mesh2D: Hashable, Codable, Sendable {
         positions.count
     }
 
-    /// The smallest rectangle enclosing every position, or an empty rectangle at the origin if there are none.
+    /// The smallest rectangle enclosing every position, or `null` if there are none.
     public var boundingRectangle: Rectangle2D {
         Rectangle2D(enclosing: positions)
     }

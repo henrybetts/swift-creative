@@ -12,7 +12,58 @@ import Testing
 
     @Test func enclosingPoints() {
         #expect(Rectangle2D(enclosing: [Point2D(4, 2), Point2D(1, 6), Point2D(2, 3)]) == rectangle)
-        #expect(Rectangle2D(enclosing: []) == Rectangle2D(x: 0, y: 0, width: 0, height: 0))
+        #expect(Rectangle2D(enclosing: []) == .null)
+    }
+
+    @Test func null() {
+        #expect(Rectangle2D.null.isNull)
+        #expect(!rectangle.isNull)
+        #expect(!Rectangle2D(x: 0, y: 0, width: 0, height: 0).isNull)
+        #expect(Rectangle2D.null.standardized.isNull)
+        #expect(Rectangle2D.null.description == "null")
+        #expect(Rectangle2D.null.debugDescription == "Rectangle2D.null")
+    }
+
+    @Test func union() {
+        let other = Rectangle2D(x: 5, y: 0, width: 1, height: 1)
+        #expect(rectangle.union(other) == Rectangle2D(x: 1, y: 0, width: 5, height: 6))
+        #expect(flipped.union(other) == Rectangle2D(x: 1, y: 0, width: 5, height: 6))
+    }
+
+    @Test func unionIncludesZeroSizeRectangle() {
+        let point = Rectangle2D(x: 0, y: 0, width: 0, height: 0)
+        #expect(rectangle.union(point) == Rectangle2D(x: 0, y: 0, width: 4, height: 6))
+    }
+
+    @Test func unionIgnoresNull() {
+        #expect(flipped.union(.null) == rectangle)
+        #expect(Rectangle2D.null.union(flipped) == rectangle)
+        #expect(Rectangle2D.null.union(.null).isNull)
+    }
+
+    @Test func intersection() {
+        let other = Rectangle2D(x: 3, y: 0, width: 5, height: 3)
+        #expect(rectangle.intersection(other) == Rectangle2D(x: 3, y: 2, width: 1, height: 1))
+        #expect(flipped.intersection(other) == Rectangle2D(x: 3, y: 2, width: 1, height: 1))
+    }
+
+    @Test func intersectionOfTouchingRectangles() {
+        let adjacent = Rectangle2D(x: 4, y: 2, width: 1, height: 1)
+        #expect(rectangle.intersection(adjacent) == Rectangle2D(x: 4, y: 2, width: 0, height: 1))
+    }
+
+    @Test func intersectionOfDisjointRectangles() {
+        #expect(rectangle.intersection(Rectangle2D(x: 5, y: 2, width: 1, height: 1)).isNull)
+        #expect(rectangle.intersection(.null).isNull)
+        #expect(Rectangle2D.null.intersection(rectangle).isNull)
+    }
+
+    @Test func intersects() {
+        #expect(rectangle.intersects(Rectangle2D(x: 3, y: 0, width: 5, height: 3)))
+        #expect(rectangle.intersects(Rectangle2D(x: 4, y: 6, width: 1, height: 1)))
+        #expect(!rectangle.intersects(Rectangle2D(x: 5, y: 2, width: 1, height: 1)))
+        #expect(!rectangle.intersects(.null))
+        #expect(!Rectangle2D.null.intersects(.null))
     }
 
     @Test func properties() {

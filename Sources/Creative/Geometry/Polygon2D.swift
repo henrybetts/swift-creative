@@ -15,7 +15,7 @@ public struct Polygon2D: Hashable, Sendable {
         self.init(vertices: vertices)
     }
 
-    /// The smallest rectangle enclosing every vertex, or an empty rectangle at the origin if there are none.
+    /// The smallest rectangle enclosing every vertex, or `null` if there are none.
     public var boundingRectangle: Rectangle2D {
         Rectangle2D(enclosing: vertices)
     }

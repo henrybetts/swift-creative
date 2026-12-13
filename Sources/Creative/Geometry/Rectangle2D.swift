@@ -20,11 +20,11 @@ public struct Rectangle2D: Hashable, Codable, Sendable {
         self.init(origin: Point2D(x, y), size: Size2D(width, height))
     }
 
-    /// Creates the smallest rectangle enclosing `points`, or an empty rectangle at the origin if there are none.
+    /// Creates the smallest rectangle enclosing `points`, or `null` if there are none.
     public init(enclosing points: some Sequence<Point2D>) {
         var iterator = points.makeIterator()
         guard let first = iterator.next()?.rawValue else {
-            self.init(x: 0, y: 0, width: 0, height: 0)
+            self = .null
             return
         }
         var minimum = first
@@ -38,6 +38,17 @@ public struct Rectangle2D: Hashable, Codable, Sendable {
 }
 
 extension Rectangle2D {
+    /// A rectangle representing no area or position, such as the bounds of no points.
+    ///
+    /// Its origin is at positive infinity and its size is zero. `union(_:)` ignores it, and it can only be encoded
+    /// by encoders that support non-finite floats.
+    public static let null = Rectangle2D(x: .infinity, y: .infinity, width: 0, height: 0)
+
+    /// Whether this is the `null` rectangle, or otherwise has an origin at positive infinity.
+    public var isNull: Bool {
+        origin.x == .infinity || origin.y == .infinity
+    }
+
     /// The signed width.
     public var width: Float { size.width }
 
@@ -65,18 +76,51 @@ extension Rectangle2D {
     public var standardized: Rectangle2D {
         Rectangle2D(x: minX, y: minY, width: abs(size.width), height: abs(size.height))
     }
+
+    /// Returns the smallest standardized rectangle enclosing both this rectangle and `other`.
+    ///
+    /// If either rectangle is `null`, returns the other one, standardized.
+    public func union(_ other: Rectangle2D) -> Rectangle2D {
+        if isNull { return other.standardized }
+        if other.isNull { return standardized }
+        let minX = min(minX, other.minX)
+        let minY = min(minY, other.minY)
+        return Rectangle2D(x: minX, y: minY, width: max(maxX, other.maxX) - minX, height: max(maxY, other.maxY) - minY)
+    }
+
+    /// Returns the standardized rectangle where this rectangle and `other` overlap, or `null` if they don't.
+    ///
+    /// Touching rectangles count as overlapping, so sharing just an edge or corner gives a zero-width or
+    /// zero-height result rather than `null`.
+    public func intersection(_ other: Rectangle2D) -> Rectangle2D {
+        if isNull || other.isNull { return .null }
+        let minX = max(minX, other.minX)
+        let minY = max(minY, other.minY)
+        let maxX = min(maxX, other.maxX)
+        let maxY = min(maxY, other.maxY)
+        guard minX <= maxX, minY <= maxY else { return .null }
+        return Rectangle2D(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+    }
+
+    /// Whether this rectangle and `other` overlap, matching whether `intersection(_:)` is non-null.
+    public func intersects(_ other: Rectangle2D) -> Bool {
+        !isNull && !other.isNull
+            && minX <= other.maxX && other.minX <= maxX
+            && minY <= other.maxY && other.minY <= maxY
+    }
 }
 
 extension Rectangle2D: CustomStringConvertible, CustomDebugStringConvertible {
-    /// A user-presentable description, e.g. `(1, 2) 3 × 4`.
+    /// A user-presentable description, e.g. `(1, 2) 3 × 4`, or `null`.
     public var description: String {
-        "\(origin) \(size)"
+        isNull ? "null" : "\(origin) \(size)"
     }
 
     /// A description that constructs the same rectangle as Swift code, e.g.
-    /// `Rectangle2D(x: 1.0, y: 2.0, width: 3.0, height: 4.0)`.
+    /// `Rectangle2D(x: 1.0, y: 2.0, width: 3.0, height: 4.0)`, or `Rectangle2D.null`.
     public var debugDescription: String {
-        "Rectangle2D(x: \(origin.x), y: \(origin.y), width: \(size.width), height: \(size.height))"
+        if isNull { return "Rectangle2D.null" }
+        return "Rectangle2D(x: \(origin.x), y: \(origin.y), width: \(size.width), height: \(size.height))"
     }
 }
 
