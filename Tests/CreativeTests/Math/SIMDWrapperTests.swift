@@ -1,7 +1,7 @@
 import Testing
 @testable import Creative
 
-@Suite struct SIMDRepresentableTests {
+@Suite struct SIMDWrapperTests {
     @Test func pointwiseMinAndMax() {
         let a = Point2D(1, 4)
         let b = Point2D(3, 2)

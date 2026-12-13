@@ -140,3 +140,14 @@ extension Rectangle2D: Polygon2DConvertible {
         standardized
     }
 }
+
+extension Rectangle2D: Interpolatable {
+    /// Returns the rectangle a fraction `amount` of the way from this rectangle to `other`, interpolating origin and size.
+    ///
+    /// `amount` isn't clamped, so values outside `0...1` extrapolate. Interpolating with `null` gives a non-finite result.
+    public func interpolated(towards other: Rectangle2D, by amount: Float) -> Rectangle2D {
+        Rectangle2D(
+            origin: origin.interpolated(towards: other.origin, by: amount),
+            size: size.interpolated(towards: other.size, by: amount))
+    }
+}

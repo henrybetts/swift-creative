@@ -56,4 +56,10 @@ import Testing
         let clockwise = Triangle2D(Point2D(0, 0), Point2D(0, 1), Point2D(1, 0))
         #expect(clockwise.mesh.positions == [Point2D(0, 0), Point2D(1, 0), Point2D(0, 1)])
     }
+
+    @Test func interpolation() {
+        let other = Triangle2D(Point2D(2, 2), Point2D(3, 0), Point2D(0, 3))
+        let expected = Triangle2D(Point2D(1, 1), Point2D(2, 0), Point2D(0, 2))
+        #expect(triangle.interpolated(towards: other, by: 0.5) == expected)
+    }
 }

@@ -42,4 +42,9 @@ import Testing
     @Test func boundingRectangle() {
         #expect(circle.boundingRectangle == Rectangle2D(x: -2, y: -1, width: 6, height: 6))
     }
+
+    @Test func interpolation() {
+        let other = Circle2D(center: Point2D(5, 4), radius: 1)
+        #expect(circle.interpolated(towards: other, by: 0.5) == Circle2D(center: Point2D(3, 3), radius: 2))
+    }
 }

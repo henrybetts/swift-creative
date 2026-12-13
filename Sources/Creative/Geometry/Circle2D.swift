@@ -58,3 +58,14 @@ extension Circle2D: Polygon2DConvertible {
         Rectangle2D(x: center.x - radius, y: center.y - radius, width: 2 * radius, height: 2 * radius)
     }
 }
+
+extension Circle2D: Interpolatable {
+    /// Returns the circle a fraction `amount` of the way from this circle to `other`, interpolating center and radius.
+    ///
+    /// `amount` isn't clamped, so values outside `0...1` extrapolate and may give a negative radius.
+    public func interpolated(towards other: Circle2D, by amount: Float) -> Circle2D {
+        Circle2D(
+            center: center.interpolated(towards: other.center, by: amount),
+            radius: radius.interpolated(towards: other.radius, by: amount))
+    }
+}

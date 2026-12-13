@@ -1,5 +1,5 @@
 /// A 2D projective transformation.
-public struct ProjectiveTransform2D: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+public struct ProjectiveTransform2D: RawValueWrapper, Hashable, Codable, Sendable, BitwiseCopyable {
     /// The underlying matrix.
     public var rawValue: Matrix3x3
 
@@ -82,16 +82,6 @@ extension ProjectiveTransform2D {
     public static func * (lhs: ProjectiveTransform2D, rhs: Point2D) -> Point2D {
         let homogeneous = lhs.rawValue * Vector3D(Vector2D(rhs), 1)
         return Point2D(rawValue: homogeneous.xy.rawValue / homogeneous.z)
-    }
-}
-
-extension ProjectiveTransform2D: Codable {
-    public init(from decoder: any Decoder) throws {
-        self.init(rawValue: try Matrix3x3(from: decoder))
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        try rawValue.encode(to: encoder)
     }
 }
 

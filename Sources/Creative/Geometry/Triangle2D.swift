@@ -80,3 +80,16 @@ extension Triangle2D: Polygon2DConvertible {
         return Rectangle2D(origin: minimum, size: Size2D(maximum - minimum))
     }
 }
+
+extension Triangle2D: Interpolatable {
+    /// Returns the triangle a fraction `amount` of the way from this triangle to `other`, interpolating each vertex
+    /// towards the corresponding vertex of `other`.
+    ///
+    /// `amount` isn't clamped, so values outside `0...1` extrapolate.
+    public func interpolated(towards other: Triangle2D, by amount: Float) -> Triangle2D {
+        Triangle2D(
+            vertices.0.interpolated(towards: other.vertices.0, by: amount),
+            vertices.1.interpolated(towards: other.vertices.1, by: amount),
+            vertices.2.interpolated(towards: other.vertices.2, by: amount))
+    }
+}
