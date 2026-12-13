@@ -20,3 +20,13 @@ extension SIMDRepresentable {
         try rawValue.encode(to: encoder)
     }
 }
+
+/// Returns the lane-wise minimum of two values, matching `pointwiseMin(_:_:)` on their SIMD values.
+public func pointwiseMin<T: SIMDRepresentable>(_ a: T, _ b: T) -> T where T.RawValue.Scalar: FloatingPoint {
+    T(rawValue: pointwiseMin(a.rawValue, b.rawValue))
+}
+
+/// Returns the lane-wise maximum of two values, matching `pointwiseMax(_:_:)` on their SIMD values.
+public func pointwiseMax<T: SIMDRepresentable>(_ a: T, _ b: T) -> T where T.RawValue.Scalar: FloatingPoint {
+    T(rawValue: pointwiseMax(a.rawValue, b.rawValue))
+}

@@ -23,17 +23,17 @@ public struct Rectangle2D: Hashable, Codable, Sendable {
     /// Creates the smallest rectangle enclosing `points`, or `null` if there are none.
     public init(enclosing points: some Sequence<Point2D>) {
         var iterator = points.makeIterator()
-        guard let first = iterator.next()?.rawValue else {
+        guard let first = iterator.next() else {
             self = .null
             return
         }
         var minimum = first
         var maximum = first
         while let point = iterator.next() {
-            minimum = pointwiseMin(minimum, point.rawValue)
-            maximum = pointwiseMax(maximum, point.rawValue)
+            minimum = pointwiseMin(minimum, point)
+            maximum = pointwiseMax(maximum, point)
         }
-        self.init(origin: Point2D(rawValue: minimum), size: Size2D(rawValue: maximum - minimum))
+        self.init(origin: minimum, size: Size2D(maximum - minimum))
     }
 }
 
