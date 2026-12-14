@@ -88,6 +88,16 @@ import Testing
         #expect(tan(Angle.degrees(45)).isApproximatelyEqual(to: 1))
     }
 
+    @Test func random() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let angle = Angle.random(in: .zero ..< .fullTurn, using: &generator)
+            #expect(angle >= .zero && angle < .fullTurn)
+            #expect((Angle.zero ... .quarterTurn).contains(.random(in: .zero ... .quarterTurn, using: &generator)))
+        }
+        #expect(Angle.random(in: .halfTurn ... .halfTurn) == .halfTurn)
+    }
+
     @Test func description() {
         #expect(Angle.degrees(90).description == "90°")
         #expect(Angle.halfTurn.description == "180°")

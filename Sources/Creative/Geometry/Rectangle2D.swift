@@ -151,3 +151,21 @@ extension Rectangle2D: Interpolatable {
             size: size.interpolated(towards: other.size, by: amount))
     }
 }
+
+extension Point2D {
+    /// Returns a random point within `rectangle`, uniformly distributed over its area.
+    ///
+    /// - Precondition: `rectangle` isn't `null`.
+    public static func random(in rectangle: Rectangle2D) -> Point2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: rectangle, using: &generator)
+    }
+
+    /// Returns a random point within `rectangle`, uniformly distributed over its area, using `generator`.
+    ///
+    /// - Precondition: `rectangle` isn't `null`.
+    public static func random(in rectangle: Rectangle2D, using generator: inout some RandomNumberGenerator) -> Point2D {
+        precondition(!rectangle.isNull, "Can't choose a random point in a null rectangle")
+        return random(x: rectangle.minX...rectangle.maxX, y: rectangle.minY...rectangle.maxY, using: &generator)
+    }
+}

@@ -100,6 +100,32 @@ import Testing
         #expect(${type}(s) == b)
     }
 
+    @Test func randomInRange() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = ${type}.random(in: -1...1, using: &generator)
+            #expect(value.rawValue.min() >= -1 && value.rawValue.max() <= 1)
+        }
+        #expect(${type}.random(in: 2...2) == ${type}(${args([2] * n)}))
+    }
+
+    @Test func randomComponents() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = ${type}.random(${', '.join('%s: %d...%d' % (c, 10 * i, 10 * i + 1) for i, c in enumerate(components))}, using: &generator)
+%   for i, c in enumerate(components):
+            #expect((${10 * i}...${10 * i + 1}).contains(value.${c}))
+%   end
+        }
+        #expect(${type}.random(${', '.join('%s: %d...%d' % (c, v, v) for c, v in zip(components, a))}) == a)
+    }
+
+    @Test func randomIsRepeatableWithSeededGenerator() {
+        var first = SeededRandomNumberGenerator(seed: 1)
+        var second = SeededRandomNumberGenerator(seed: 1)
+        #expect(${type}.random(in: 0...1, using: &first) == ${type}.random(in: 0...1, using: &second))
+    }
+
     @Test func description() {
         #expect(a.description == "(${args(a)})")
     }

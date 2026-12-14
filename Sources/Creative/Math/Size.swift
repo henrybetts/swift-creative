@@ -134,6 +134,35 @@ extension Size2D {
     }
 }
 
+extension Size2D {
+    /// Returns a random size with each component chosen independently from `range`.
+    ///
+    /// Width and height are chosen separately, so the result is rarely square.
+    public static func random(in range: ClosedRange<Float>) -> Size2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random size with each component chosen independently from `range`, using `generator`.
+    public static func random(in range: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Size2D {
+        Size2D(rawValue: .random(in: range, using: &generator))
+    }
+
+    /// Returns a random size with each component chosen from its own range.
+    public static func random(width: ClosedRange<Float>, height: ClosedRange<Float>) -> Size2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(width: width, height: height, using: &generator)
+    }
+
+    /// Returns a random size with each component chosen from its own range, using `generator`.
+    public static func random(
+        width: ClosedRange<Float>, height: ClosedRange<Float>,
+        using generator: inout some RandomNumberGenerator
+    ) -> Size2D {
+        Size2D(.random(in: width, using: &generator), .random(in: height, using: &generator))
+    }
+}
+
 extension Size2D: CustomStringConvertible, CustomDebugStringConvertible {
     /// A user-presentable description, e.g. `1 × 2`.
     public var description: String {
@@ -290,6 +319,35 @@ extension Size3D {
     /// Shrinks a size by the components of a vector.
     public static func -= (lhs: inout Size3D, rhs: Vector3D) {
         lhs.rawValue -= rhs.rawValue
+    }
+}
+
+extension Size3D {
+    /// Returns a random size with each component chosen independently from `range`.
+    ///
+    /// Width and height are chosen separately, so the result is rarely square.
+    public static func random(in range: ClosedRange<Float>) -> Size3D {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random size with each component chosen independently from `range`, using `generator`.
+    public static func random(in range: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Size3D {
+        Size3D(rawValue: .random(in: range, using: &generator))
+    }
+
+    /// Returns a random size with each component chosen from its own range.
+    public static func random(width: ClosedRange<Float>, height: ClosedRange<Float>, depth: ClosedRange<Float>) -> Size3D {
+        var generator = SystemRandomNumberGenerator()
+        return random(width: width, height: height, depth: depth, using: &generator)
+    }
+
+    /// Returns a random size with each component chosen from its own range, using `generator`.
+    public static func random(
+        width: ClosedRange<Float>, height: ClosedRange<Float>, depth: ClosedRange<Float>,
+        using generator: inout some RandomNumberGenerator
+    ) -> Size3D {
+        Size3D(.random(in: width, using: &generator), .random(in: height, using: &generator), .random(in: depth, using: &generator))
     }
 }
 

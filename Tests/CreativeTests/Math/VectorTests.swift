@@ -1,5 +1,6 @@
 // Generated from VectorTests.swift.gyb - do not edit directly. Run Scripts/gyb to regenerate.
 import Foundation
+import RealModule
 import Testing
 @testable import Creative
 
@@ -84,6 +85,40 @@ import Testing
         var vector = Vector2D(3, 4)
         vector.normalize()
         #expect(vector == Vector2D(3, 4).normalized)
+    }
+
+    @Test func randomInRange() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Vector2D.random(in: -1...1, using: &generator)
+            #expect(value.rawValue.min() >= -1 && value.rawValue.max() <= 1)
+        }
+        #expect(Vector2D.random(in: 2...2) == Vector2D(2, 2))
+    }
+
+    @Test func randomComponents() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Vector2D.random(x: 0...1, y: 10...11, using: &generator)
+            #expect((0...1).contains(value.x))
+            #expect((10...11).contains(value.y))
+        }
+        #expect(Vector2D.random(x: 1...1, y: 2...2) == a)
+    }
+
+    @Test func randomIsRepeatableWithSeededGenerator() {
+        var first = SeededRandomNumberGenerator(seed: 1)
+        var second = SeededRandomNumberGenerator(seed: 1)
+        #expect(Vector2D.random(in: 0...1, using: &first) == Vector2D.random(in: 0...1, using: &second))
+    }
+
+    @Test func randomLength() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            #expect(Vector2D.random(length: 2, using: &generator).length.isApproximatelyEqual(to: 2))
+            let length = Vector2D.random(length: 2...3, using: &generator).length
+            #expect((1.999...3.001).contains(length))
+        }
     }
 
     @Test func description() {
@@ -199,6 +234,41 @@ import Testing
         #expect(a.cross(a) == .zero)
     }
 
+    @Test func randomInRange() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Vector3D.random(in: -1...1, using: &generator)
+            #expect(value.rawValue.min() >= -1 && value.rawValue.max() <= 1)
+        }
+        #expect(Vector3D.random(in: 2...2) == Vector3D(2, 2, 2))
+    }
+
+    @Test func randomComponents() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Vector3D.random(x: 0...1, y: 10...11, z: 20...21, using: &generator)
+            #expect((0...1).contains(value.x))
+            #expect((10...11).contains(value.y))
+            #expect((20...21).contains(value.z))
+        }
+        #expect(Vector3D.random(x: 1...1, y: 2...2, z: 3...3) == a)
+    }
+
+    @Test func randomIsRepeatableWithSeededGenerator() {
+        var first = SeededRandomNumberGenerator(seed: 1)
+        var second = SeededRandomNumberGenerator(seed: 1)
+        #expect(Vector3D.random(in: 0...1, using: &first) == Vector3D.random(in: 0...1, using: &second))
+    }
+
+    @Test func randomLength() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            #expect(Vector3D.random(length: 2, using: &generator).length.isApproximatelyEqual(to: 2))
+            let length = Vector3D.random(length: 2...3, using: &generator).length
+            #expect((1.999...3.001).contains(length))
+        }
+    }
+
     @Test func description() {
         #expect(a.description == "(1, 2, 3)")
     }
@@ -304,6 +374,33 @@ import Testing
         var vector = Vector4D(1, 2, 2, 4)
         vector.normalize()
         #expect(vector == Vector4D(1, 2, 2, 4).normalized)
+    }
+
+    @Test func randomInRange() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Vector4D.random(in: -1...1, using: &generator)
+            #expect(value.rawValue.min() >= -1 && value.rawValue.max() <= 1)
+        }
+        #expect(Vector4D.random(in: 2...2) == Vector4D(2, 2, 2, 2))
+    }
+
+    @Test func randomComponents() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Vector4D.random(x: 0...1, y: 10...11, z: 20...21, w: 30...31, using: &generator)
+            #expect((0...1).contains(value.x))
+            #expect((10...11).contains(value.y))
+            #expect((20...21).contains(value.z))
+            #expect((30...31).contains(value.w))
+        }
+        #expect(Vector4D.random(x: 1...1, y: 2...2, z: 3...3, w: 4...4) == a)
+    }
+
+    @Test func randomIsRepeatableWithSeededGenerator() {
+        var first = SeededRandomNumberGenerator(seed: 1)
+        var second = SeededRandomNumberGenerator(seed: 1)
+        #expect(Vector4D.random(in: 0...1, using: &first) == Vector4D.random(in: 0...1, using: &second))
     }
 
     @Test func description() {

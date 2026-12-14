@@ -24,6 +24,15 @@ import Testing
         #expect(Rectangle2D.null.debugDescription == "Rectangle2D.null")
     }
 
+    @Test func randomPoint() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let point = Point2D.random(in: flipped, using: &generator)
+            #expect((1...4).contains(point.x) && (2...6).contains(point.y))
+        }
+        #expect(Point2D.random(in: Rectangle2D(x: 1, y: 2, width: 0, height: 0)) == Point2D(1, 2))
+    }
+
     @Test func union() {
         let other = Rectangle2D(x: 5, y: 0, width: 1, height: 1)
         #expect(rectangle.union(other) == Rectangle2D(x: 1, y: 0, width: 5, height: 6))

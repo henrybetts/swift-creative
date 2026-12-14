@@ -129,6 +129,30 @@ extension Angle: Comparable {
     }
 }
 
+extension Angle {
+    /// Returns a random angle within `range`, e.g. `.zero ..< .fullTurn` for a random direction.
+    public static func random(in range: Range<Angle>) -> Angle {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random angle within `range`, using `generator`.
+    public static func random(in range: Range<Angle>, using generator: inout some RandomNumberGenerator) -> Angle {
+        Angle(radians: .random(in: range.lowerBound.radians..<range.upperBound.radians, using: &generator))
+    }
+
+    /// Returns a random angle within `range`.
+    public static func random(in range: ClosedRange<Angle>) -> Angle {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random angle within `range`, using `generator`.
+    public static func random(in range: ClosedRange<Angle>, using generator: inout some RandomNumberGenerator) -> Angle {
+        Angle(radians: .random(in: range.lowerBound.radians...range.upperBound.radians, using: &generator))
+    }
+}
+
 extension Angle: CustomStringConvertible, CustomDebugStringConvertible {
     /// A user-presentable description in degrees, e.g. `90°`.
     public var description: String {

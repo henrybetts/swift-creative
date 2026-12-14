@@ -121,6 +121,33 @@ extension Point2D {
     }
 }
 
+extension Point2D {
+    /// Returns a random point with each component chosen independently from `range`.
+    public static func random(in range: ClosedRange<Float>) -> Point2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random point with each component chosen independently from `range`, using `generator`.
+    public static func random(in range: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Point2D {
+        Point2D(rawValue: .random(in: range, using: &generator))
+    }
+
+    /// Returns a random point with each component chosen from its own range.
+    public static func random(x: ClosedRange<Float>, y: ClosedRange<Float>) -> Point2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(x: x, y: y, using: &generator)
+    }
+
+    /// Returns a random point with each component chosen from its own range, using `generator`.
+    public static func random(
+        x: ClosedRange<Float>, y: ClosedRange<Float>,
+        using generator: inout some RandomNumberGenerator
+    ) -> Point2D {
+        Point2D(.random(in: x, using: &generator), .random(in: y, using: &generator))
+    }
+}
+
 extension Point2D: CustomStringConvertible, CustomDebugStringConvertible {
     /// A user-presentable description, e.g. `(1, 2)`.
     public var description: String {
@@ -264,6 +291,33 @@ extension Point3D {
 
     public static func /= (lhs: inout Point3D, rhs: Size3D) {
         lhs.rawValue /= rhs.rawValue
+    }
+}
+
+extension Point3D {
+    /// Returns a random point with each component chosen independently from `range`.
+    public static func random(in range: ClosedRange<Float>) -> Point3D {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random point with each component chosen independently from `range`, using `generator`.
+    public static func random(in range: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Point3D {
+        Point3D(rawValue: .random(in: range, using: &generator))
+    }
+
+    /// Returns a random point with each component chosen from its own range.
+    public static func random(x: ClosedRange<Float>, y: ClosedRange<Float>, z: ClosedRange<Float>) -> Point3D {
+        var generator = SystemRandomNumberGenerator()
+        return random(x: x, y: y, z: z, using: &generator)
+    }
+
+    /// Returns a random point with each component chosen from its own range, using `generator`.
+    public static func random(
+        x: ClosedRange<Float>, y: ClosedRange<Float>, z: ClosedRange<Float>,
+        using generator: inout some RandomNumberGenerator
+    ) -> Point3D {
+        Point3D(.random(in: x, using: &generator), .random(in: y, using: &generator), .random(in: z, using: &generator))
     }
 }
 

@@ -77,6 +77,31 @@ import Testing
         #expect(Size2D(Point2D(1, 2)) == a)
     }
 
+    @Test func randomInRange() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Size2D.random(in: -1...1, using: &generator)
+            #expect(value.rawValue.min() >= -1 && value.rawValue.max() <= 1)
+        }
+        #expect(Size2D.random(in: 2...2) == Size2D(2, 2))
+    }
+
+    @Test func randomComponents() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Size2D.random(width: 0...1, height: 10...11, using: &generator)
+            #expect((0...1).contains(value.width))
+            #expect((10...11).contains(value.height))
+        }
+        #expect(Size2D.random(width: 1...1, height: 2...2) == a)
+    }
+
+    @Test func randomIsRepeatableWithSeededGenerator() {
+        var first = SeededRandomNumberGenerator(seed: 1)
+        var second = SeededRandomNumberGenerator(seed: 1)
+        #expect(Size2D.random(in: 0...1, using: &first) == Size2D.random(in: 0...1, using: &second))
+    }
+
     @Test func description() {
         #expect(a.description == "1 × 2")
     }
@@ -166,6 +191,32 @@ import Testing
 
     @Test func pointConversion() {
         #expect(Size3D(Point3D(1, 2, 3)) == a)
+    }
+
+    @Test func randomInRange() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Size3D.random(in: -1...1, using: &generator)
+            #expect(value.rawValue.min() >= -1 && value.rawValue.max() <= 1)
+        }
+        #expect(Size3D.random(in: 2...2) == Size3D(2, 2, 2))
+    }
+
+    @Test func randomComponents() {
+        var generator = SeededRandomNumberGenerator(seed: 1)
+        for _ in 0..<100 {
+            let value = Size3D.random(width: 0...1, height: 10...11, depth: 20...21, using: &generator)
+            #expect((0...1).contains(value.width))
+            #expect((10...11).contains(value.height))
+            #expect((20...21).contains(value.depth))
+        }
+        #expect(Size3D.random(width: 1...1, height: 2...2, depth: 3...3) == a)
+    }
+
+    @Test func randomIsRepeatableWithSeededGenerator() {
+        var first = SeededRandomNumberGenerator(seed: 1)
+        var second = SeededRandomNumberGenerator(seed: 1)
+        #expect(Size3D.random(in: 0...1, using: &first) == Size3D.random(in: 0...1, using: &second))
     }
 
     @Test func description() {

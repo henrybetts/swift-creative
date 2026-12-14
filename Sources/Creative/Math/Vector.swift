@@ -133,6 +133,60 @@ extension Vector2D {
     }
 }
 
+extension Vector2D {
+    /// Returns a random vector with each component chosen independently from `range`.
+    ///
+    /// Normalizing the result doesn't give a uniformly random direction; use `random(length:)` for that.
+    public static func random(in range: ClosedRange<Float>) -> Vector2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random vector with each component chosen independently from `range`, using `generator`.
+    public static func random(in range: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Vector2D {
+        Vector2D(rawValue: .random(in: range, using: &generator))
+    }
+
+    /// Returns a random vector with each component chosen from its own range.
+    public static func random(x: ClosedRange<Float>, y: ClosedRange<Float>) -> Vector2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(x: x, y: y, using: &generator)
+    }
+
+    /// Returns a random vector with each component chosen from its own range, using `generator`.
+    public static func random(
+        x: ClosedRange<Float>, y: ClosedRange<Float>,
+        using generator: inout some RandomNumberGenerator
+    ) -> Vector2D {
+        Vector2D(.random(in: x, using: &generator), .random(in: y, using: &generator))
+    }
+
+    /// Returns a vector of the given length in a random direction, uniformly distributed over all directions.
+    public static func random(length: Float) -> Vector2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(length: length, using: &generator)
+    }
+
+    /// Returns a vector of the given length in a random direction, uniformly distributed over all directions, using
+    /// `generator`.
+    public static func random(length: Float, using generator: inout some RandomNumberGenerator) -> Vector2D {
+        let angle = Angle.random(in: .zero ..< .fullTurn, using: &generator)
+        return Vector2D(cos(angle), sin(angle)) * length
+    }
+
+    /// Returns a vector in a random direction, with a length chosen uniformly from `length`.
+    public static func random(length: ClosedRange<Float>) -> Vector2D {
+        var generator = SystemRandomNumberGenerator()
+        return random(length: length, using: &generator)
+    }
+
+    /// Returns a vector in a random direction, with a length chosen uniformly from `length`, using `generator`.
+    public static func random(length: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Vector2D {
+        let length = Float.random(in: length, using: &generator)
+        return random(length: length, using: &generator)
+    }
+}
+
 extension Vector2D: CustomStringConvertible, CustomDebugStringConvertible {
     /// A user-presentable description, e.g. `(1, 2)`.
     public var description: String {
@@ -303,6 +357,63 @@ extension Vector3D {
     }
 }
 
+extension Vector3D {
+    /// Returns a random vector with each component chosen independently from `range`.
+    ///
+    /// Normalizing the result doesn't give a uniformly random direction; use `random(length:)` for that.
+    public static func random(in range: ClosedRange<Float>) -> Vector3D {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random vector with each component chosen independently from `range`, using `generator`.
+    public static func random(in range: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Vector3D {
+        Vector3D(rawValue: .random(in: range, using: &generator))
+    }
+
+    /// Returns a random vector with each component chosen from its own range.
+    public static func random(x: ClosedRange<Float>, y: ClosedRange<Float>, z: ClosedRange<Float>) -> Vector3D {
+        var generator = SystemRandomNumberGenerator()
+        return random(x: x, y: y, z: z, using: &generator)
+    }
+
+    /// Returns a random vector with each component chosen from its own range, using `generator`.
+    public static func random(
+        x: ClosedRange<Float>, y: ClosedRange<Float>, z: ClosedRange<Float>,
+        using generator: inout some RandomNumberGenerator
+    ) -> Vector3D {
+        Vector3D(.random(in: x, using: &generator), .random(in: y, using: &generator), .random(in: z, using: &generator))
+    }
+
+    /// Returns a vector of the given length in a random direction, uniformly distributed over all directions.
+    public static func random(length: Float) -> Vector3D {
+        var generator = SystemRandomNumberGenerator()
+        return random(length: length, using: &generator)
+    }
+
+    /// Returns a vector of the given length in a random direction, uniformly distributed over all directions, using
+    /// `generator`.
+    public static func random(length: Float, using generator: inout some RandomNumberGenerator) -> Vector3D {
+        // A uniform z gives a uniform distribution over the sphere (Archimedes' hat-box theorem).
+        let z = Float.random(in: -1...1, using: &generator)
+        let angle = Angle.random(in: .zero ..< .fullTurn, using: &generator)
+        let radius = (1 - z * z).squareRoot()
+        return Vector3D(radius * cos(angle), radius * sin(angle), z) * length
+    }
+
+    /// Returns a vector in a random direction, with a length chosen uniformly from `length`.
+    public static func random(length: ClosedRange<Float>) -> Vector3D {
+        var generator = SystemRandomNumberGenerator()
+        return random(length: length, using: &generator)
+    }
+
+    /// Returns a vector in a random direction, with a length chosen uniformly from `length`, using `generator`.
+    public static func random(length: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Vector3D {
+        let length = Float.random(in: length, using: &generator)
+        return random(length: length, using: &generator)
+    }
+}
+
 extension Vector3D: CustomStringConvertible, CustomDebugStringConvertible {
     /// A user-presentable description, e.g. `(1, 2, 3)`.
     public var description: String {
@@ -467,6 +578,35 @@ extension Vector4D {
 
     public static func /= (lhs: inout Vector4D, rhs: Vector4D) {
         lhs.rawValue /= rhs.rawValue
+    }
+}
+
+extension Vector4D {
+    /// Returns a random vector with each component chosen independently from `range`.
+    ///
+    /// Normalizing the result doesn't give a uniformly random direction; use `random(length:)` for that.
+    public static func random(in range: ClosedRange<Float>) -> Vector4D {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random vector with each component chosen independently from `range`, using `generator`.
+    public static func random(in range: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> Vector4D {
+        Vector4D(rawValue: .random(in: range, using: &generator))
+    }
+
+    /// Returns a random vector with each component chosen from its own range.
+    public static func random(x: ClosedRange<Float>, y: ClosedRange<Float>, z: ClosedRange<Float>, w: ClosedRange<Float>) -> Vector4D {
+        var generator = SystemRandomNumberGenerator()
+        return random(x: x, y: y, z: z, w: w, using: &generator)
+    }
+
+    /// Returns a random vector with each component chosen from its own range, using `generator`.
+    public static func random(
+        x: ClosedRange<Float>, y: ClosedRange<Float>, z: ClosedRange<Float>, w: ClosedRange<Float>,
+        using generator: inout some RandomNumberGenerator
+    ) -> Vector4D {
+        Vector4D(.random(in: x, using: &generator), .random(in: y, using: &generator), .random(in: z, using: &generator), .random(in: w, using: &generator))
     }
 }
 

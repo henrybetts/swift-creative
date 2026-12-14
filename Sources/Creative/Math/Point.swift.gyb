@@ -127,6 +127,33 @@ extension ${type} {
     }
 }
 
+extension ${type} {
+    /// Returns a random point with each component chosen independently from `range`.
+    public static func random(in range: ClosedRange<Float>) -> ${type} {
+        var generator = SystemRandomNumberGenerator()
+        return random(in: range, using: &generator)
+    }
+
+    /// Returns a random point with each component chosen independently from `range`, using `generator`.
+    public static func random(in range: ClosedRange<Float>, using generator: inout some RandomNumberGenerator) -> ${type} {
+        ${type}(rawValue: .random(in: range, using: &generator))
+    }
+
+    /// Returns a random point with each component chosen from its own range.
+    public static func random(${', '.join('%s: ClosedRange<Float>' % c for c in components)}) -> ${type} {
+        var generator = SystemRandomNumberGenerator()
+        return random(${', '.join('%s: %s' % (c, c) for c in components)}, using: &generator)
+    }
+
+    /// Returns a random point with each component chosen from its own range, using `generator`.
+    public static func random(
+        ${', '.join('%s: ClosedRange<Float>' % c for c in components)},
+        using generator: inout some RandomNumberGenerator
+    ) -> ${type} {
+        ${type}(${', '.join('.random(in: %s, using: &generator)' % c for c in components)})
+    }
+}
+
 extension ${type}: CustomStringConvertible, CustomDebugStringConvertible {
     /// A user-presentable description, e.g. `(${', '.join(str(i + 1) for i in range(n))})`.
     public var description: String {
